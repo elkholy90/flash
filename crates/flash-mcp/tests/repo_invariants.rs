@@ -384,10 +384,10 @@ fn public_repo_and_brand_hygiene() {
     let forbidden_brand = [
         "VST-RS-",
         "GOD TIER 2026",
-        "root-cause recall@1",
-        "causal bridge recall@1",
-        "Flash 60%",
-        "vector search 0%",
+        concat!("root-cause ", "recall@1"),
+        concat!("causal bridge ", "recall@1"),
+        concat!("Flash ", "60%"),
+        concat!("vector search ", "0%"),
         "vestige-mcp-server",
         "dmVzdGlnZS",
         "stara-companion.pages.dev",
@@ -575,7 +575,9 @@ fn find_non_placeholder_home_paths(text: &str) -> Vec<String> {
         while let Some(idx) = rest.find(prefix) {
             let after = &rest[idx + prefix.len()..];
             let end = after
-                .find(['/', '\\', '"', '\'', '`', ')', ']', '}', ',', ';', ':', '\n', '\r', '\t'])
+                .find([
+                    '/', '\\', '"', '\'', '`', ')', ']', '}', ',', ';', ':', '\n', '\r', '\t',
+                ])
                 .unwrap_or(after.len());
             let raw_seg = after[..end].trim();
             let seg = if raw_seg == "A B" {

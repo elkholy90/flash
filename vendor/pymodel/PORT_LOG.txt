@@ -1,0 +1,68 @@
+FSM.py: 'from model import Model'
+    -> 'from .model import Model'
+ModelProgram.py: 'from model import Model'
+    -> 'from .model import Model'
+ModelProgram.py: "print 'No Reset function for model program %s' % self.module.__name__"
+    -> "      print('No Reset function for model program %s' % self.module.__name__)"
+ModelProgram.py: "print 'Error: %s needs %s arguments, got %s. Check parameter generator.' %\\ (a_enabled.__name__, nparams, nargs)"
+    -> "        print('Error: %s needs %s arguments, got %s.  Check parameter generator.' % (a_enabled.__name__, nparams, nargs))"
+ModelProgram.py: 'inspect.getargspec('
+    -> 'inspect.getfullargspec(  (x2)'
+ProductModelProgram.py: 'from FSM import FSM'
+    -> 'from .FSM import FSM'
+ProductModelProgram.py: 'from TestSuite import TestSuite'
+    -> 'from .TestSuite import TestSuite'
+ProductModelProgram.py: 'from ModelProgram import ModelProgram'
+    -> 'from .ModelProgram import ModelProgram'
+ProductModelProgram.py: '(reduce used without import)'
+    -> 'from functools import reduce'
+TestSuite.py: 'from model import Model'
+    -> 'from .model import Model'
+TestSuite.py: '(reduce used without import)'
+    -> 'from functools import reduce'
+pma.py: 'import Analyzer'
+    -> 'from . import Analyzer'
+pma.py: 'import AnalyzerOptions'
+    -> 'from . import AnalyzerOptions'
+pma.py: 'from ProductModelProgram import ProductModelProgram'
+    -> 'from .ProductModelProgram import ProductModelProgram'
+pma.py: "print '%s states, %s transitions, %s accepting states, %s unsafe states' % \\ (len(Analyzer.states),len(Analyzer.graph),len(Analyzer.accepting),len(Analyzer.unsafe))"
+    -> "        print('%s states, %s transitions, %s accepting states, %s unsafe states' % (len(Analyzer.states),len(Analyzer.graph),len(Analyzer.accepting),len(Analyzer.unsafe)))"
+pmg.py: 'import GraphicsOptions'
+    -> 'from . import GraphicsOptions'
+pmg.py: 'from Dot import dotfile'
+    -> 'from .Dot import dotfile'
+pmt.py: 'import TesterOptions'
+    -> 'from . import TesterOptions'
+pmt.py: 'import observation_queue as observation'
+    -> 'from . import observation_queue as observation'
+pmt.py: 'from ProductModelProgram import ProductModelProgram'
+    -> 'from .ProductModelProgram import ProductModelProgram'
+pmt.py: "print aname if options.quiet else '%s%s / %s' % (aname, args, qResult)"
+    -> "      print(aname if options.quiet else '%s%s / %s' % (aname, args, qResult))"
+pmt.py: "print aname if options.quiet else '%s%s' % (aname, args)"
+    -> "      print(aname if options.quiet else '%s%s' % (aname, args))"
+pmt.py: "print '%3d. Failure at step %s, %s' % (krun, isteps, failMessage)"
+    -> "    print('%3d. Failure at step %s, %s' % (krun, isteps, failMessage))"
+pmt.py: "print '%3d. %s at step %s%s' % (krun, 'Success' if stepper else 'Finished', isteps, (', %s' % infoMessage) if infoMessage else '')"
+    -> "    print('%3d. %s at step %s%s' % (krun, 'Success' if stepper else 'Finished', isteps, (', %s' % infoMessage) if infoMessage else ''))"
+pmt.py: "print 'Test finished, completed %s runs' % k"
+    -> "    print('Test finished, completed %s runs' % k)"
+pmt.py: 'imp.new_module('
+    -> 'types.ModuleType(  (x1)'
+pmt.py: 'import imp'
+    -> 'import types'
+pmv.py: 'import ViewerOptions'
+    -> 'from . import ViewerOptions'
+pmv.py: 'print cmd # DEBUG'
+    -> '    print(cmd)  # DEBUG'
+pmv.py: "print 'Failed: %s' % cmd # status 0 means success"
+    -> "        print('Failed: %s' % cmd)  # status 0 means success"
+trun.py: 'print description'
+    -> '  print(description)'
+trun.py: 'print'
+    -> '  print()'
+wsgirunner.py: 'print "Running %s at http://localhost:%s/" \\ % (app_module, options.port)'
+    -> '    print("Running %s at http://localhost:%s/" % (app_module, options.port))'
+
+33 rewrites across 10 files

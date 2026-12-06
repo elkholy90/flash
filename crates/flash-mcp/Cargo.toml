@@ -1,0 +1,192 @@
+[package]
+name = "flash-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Flash MCP server: the Causal Proof Engine and operating system for AI agents (Strata signed log, causal walks, receipts, dashboard)"
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+keywords = ["mcp", "ai", "memory", "fsrs", "neuroscience", "cognitive-science", "spaced-repetition"]
+categories = ["command-line-utilities", "database"]
+repository.workspace = true
+publish = false
+autobins = false
+
+[features]
+default = []
+migrate-to-strata = ["dep:strata-migrate", "strata-migrate/sqlite-reader", "dep:rusqlite"]
+connectors = ["flash-core/connectors"]
+# Peer-to-peer chain sync. Off by default so an unpaired store never links a transport socket.
+mesh = ["dep:strata-mesh"]
+
+[[bin]]
+name = "flash-mcp"
+path = "src/main.rs"
+
+[[bin]]
+name = "flash-restore"
+path = "src/bin/restore.rs"
+
+[[bin]]
+name = "flash"
+path = "src/bin/cli.rs"
+
+[dependencies]
+flash-core = { version = "0.1.0", path = "../flash-core", default-features = false }
+flash-rules = { path = "../flash-rules" }
+# Witness records, DSSE envelopes and tree hashes for proof-carrying PRs. The
+# same crate builds the standalone offline verifier.
+flash-proof = { path = "../flash-proof" }
+
+# One-shot SQLite -> STRATA migration. Optional, and not in the default
+# feature set. `default-features = false` keeps `sqlite-reader` off until
+# `migrate-to-strata` asks for it. The shipped importer is `flash-upgrade`.
+strata-migrate = { path = "../strata-migrate", optional = true, default-features = false }
+# Log and receipt verification. Does not enable `sqlite-reader`, so the
+# default `flash strata-verify` command stays in the binary.
+strata-verify = { path = "../strata-verify" }
+
+strata-store = { path = "../strata-store" }
+# iroh transport. Only the `mesh` feature links it, so a default boot has no endpoint.
+strata-mesh = { path = "../strata-mesh", optional = true }
+strata = { path = "../strata" }
+strata-kernel = { path = "../strata-kernel" }
+# Gate policy type for projection admission. No SQLite.
+strata-causal-math = { path = "../strata-causal-math" }
+strata-episodic = { path = "../strata-episodic" }
+strata-gate = { path = "../strata-gate" }
+strata-import = { path = "../strata-import" }
+strata-passport = { path = "../strata-passport" }
+strata-runtime = { path = "../strata-runtime" }
+strata-simd = { path = "../strata-simd" }
+blake3.workspace = true
+
+# ============================================================================
+# MCP Server Dependencies
+# ============================================================================
+# Async runtime (surgical features — never pull tokio/full bloat)
+tokio = { workspace = true, features = ["process"] }
+
+# High-speed allocator, hasher, and double-array AC scanner (Nov 2026 frontier)
+mimalloc.workspace = true
+rapidhash.workspace = true
+daachorse.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+unicode-normalization = "0.1"
+
+# Date/Time
+chrono.workspace = true
+
+# UUID
+uuid.workspace = true
+
+# Derives the public half of an operator-provisioned receipt signing seed
+# before it is allowed to sign against the separately registered key record.
+ed25519-dalek = "3"
+
+# Constant-time comparison for auth tokens (prevents timing side-channels)
+subtle = "2"
+
+# Attach tokens for the local serve endpoint (OS CSPRNG).
+getrandom = "0.4"
+
+# Error handling
+thiserror.workspace = true
+anyhow = "1"
+
+# Logging
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Platform directories
+directories = "6"
+
+# CLI
+clap = { version = "4.6.10", features = ["derive"] }
+owo-colors = "4.4"
+
+# SQLite reader for one-shot `migrate-to-strata` imports only.
+rusqlite = { version = "0.43", features = ["bundled"], optional = true }
+
+# Dashboard (v2.0) - HTTP server + WebSocket + embedded SvelteKit
+axum = { version = "0.8", default-features = false, features = ["json", "query", "tokio", "http1", "ws"] }
+tower = { version = "0.5", features = ["limit"] }
+tower-http = { version = "0.7", features = ["cors", "set-header"] }
+futures-util = "0.3"
+open = "5"
+
+# Embedded SvelteKit dashboard (compressed release assets + debug hot-reload + ETag hashes)
+rust-embed = { version = "8.14", features = ["compression", "include-exclude"] }
+mime_guess = "2"
+
+tempfile = "3"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[[test]]
+name = "forgotten_lesson_stdio"
+
+[[test]]
+name = "stdio_shutdown"
+
+[[test]]
+name = "views_sized_store"
+
+[[test]]
+name = "imported_graph_stdio"
+required-features = ["migrate-to-strata"]
+
+[[test]]
+name = "retire_policy_stdio"
+required-features = ["migrate-to-strata"]
+
+[[test]]
+name = "mesh_sync"
+required-features = ["mesh"]
+
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+too_many_lines = "allow"
+similar_names = "allow"
+doc_markdown = "allow"
+return_self_not_must_use = "allow"
+struct_excessive_bools = "allow"
+fn_params_excessive_bools = "allow"
+redundant_clone = "warn"
+needless_collect = "warn"
+collection_is_never_read = "warn"
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+indexing_slicing = "deny"
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+cast_precision_loss = "warn"
+cast_lossless = "warn"
+float_cmp = "deny"
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+mem_forget = "deny"
+rc_mutex = "deny"
+allow_attributes_without_reason = "deny"
+or_fun_call = "deny"

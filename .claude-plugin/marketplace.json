@@ -1,0 +1,21 @@
+{
+  "name": "flash",
+  "description": "Flash marketplace. One plugin installs the Causal Proof Engine MCP server, the Reflex hook fragments, and the Operator Lite gate.",
+  "version": "7.1.1",
+  "owner": {
+    "name": "elkaix"
+  },
+  "plugins": [
+    {
+      "name": "flash",
+      "source": "./plugins/flash",
+      "description": "Flash for Claude Code: Strata MCP server, Reflex hooks, and the native Rust Operator gate.",
+      "homepage": "https://github.com/elkholy90/flash",
+      "repository": "https://github.com/elkholy90/flash",
+      "license": "MIT",
+      "keywords": ["flash", "mcp", "memory", "strata", "reflex"],
+      "category": "development",
+      "strict": true
+    }
+  ]
+}

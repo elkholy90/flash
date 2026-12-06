@@ -1,0 +1,50 @@
+publiccodeYmlVersion: '0.4'
+name: Flash
+url: https://github.com/elkholy90/flash
+landingURL: https://github.com/elkholy90/flash
+softwareVersion: 0.1.0
+releaseDate: '2026-12-05'
+platforms:
+  - linux
+  - macos
+  - windows
+categories:
+  - application-development
+  - cybersecurity
+  - compliance
+developmentStatus: stable
+softwareType: standalone/desktop
+description:
+  en:
+    localisedName: Flash
+    shortDescription: Local Rust safety kernel, signed audit log, and deterministic memory for AI coding agents.
+    longDescription: >
+      Flash stops AI coding agents from running destructive shell commands, leaking secrets,
+      or forgetting architectural decisions across sessions. It enforces deterministic local
+      pre-execution rules in Rust without calling cloud APIs, appends every decision and safety
+      block to a local BLAKE3 hash-chained ledger called Strata, and generates offline
+      in-toto DSSE proof bundles for CI verification and EU AI Act Article 12 and 14 logging.
+    features:
+      - Sub-10ms native Rust pre-execution command guardrails (OP-001 through OP-011 and Call Coach CC-001 through CC-014)
+      - Tamper-evident BLAKE3 hash-chained local audit log with zero external cloud egress
+      - Offline in-toto Statement v1 DSSE verification for proof-carrying pull requests
+      - Deterministic zero-vector cross-session memory for MCP coding agents
+    genericName: AI Coding Agent Safety Kernel
+legal:
+  license: MIT
+  mainCopyrightOwner: elkaix
+  repoOwner: elkholy90
+maintenance:
+  type: community
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - en
+intendedAudience:
+  countries:
+    - eu
+  scope:
+    - security
+    - research
+    - science-and-technology
+    - local-authorities

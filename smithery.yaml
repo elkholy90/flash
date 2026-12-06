@@ -1,0 +1,23 @@
+# Smithery configuration file: https://smithery.ai/docs/build/project-config
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      flashDataDir:
+        type: string
+        title: Flash Data Directory
+        description: Optional custom directory for the local Strata ledger (defaults to ~/.flash)
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'flash-mcp-server'],
+      env: config.flashDataDir
+        ? { FLASH_DATA_DIR: config.flashDataDir }
+        : {}
+    })
+  exampleConfig: {}

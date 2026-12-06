@@ -1,0 +1,21 @@
+{
+  "$schema": "https://charm.land/crush.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "name": "flash-pre-tool",
+        "matcher": ".*",
+        "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime crush --event PreToolUse",
+        "timeout": 12
+      }
+    ],
+    "PostToolUse": [
+      {
+        "name": "flash-post-tool",
+        "matcher": ".*",
+        "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime crush --event PostToolUse",
+        "timeout": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+//! Regression coverage for IDEs that close an MCP process's stderr before
+//! closing stdin (for example, Zed restarting a stdio server).
+
+#[cfg(unix)]
+#[test]
+fn stdio_server_exits_cleanly_when_stderr_is_already_closed() {
+    use std::process::{Command, Stdio};
+    use std::thread;
+    use std::time::{Duration, Instant};
+
+    let data_dir = tempfile::tempdir().expect("temporary Flash data directory");
+    let mut child = Command::new("sh")
+        // Closing fd 2 in the child reproduces the shutdown order reported by
+        // Zed without mutating this test process's stderr.
+        .arg("-c")
+        .arg("exec 2>&-; exec \"$1\"")
+        .arg("flash-mcp-closed-stderr")
+        .arg(env!("CARGO_BIN_EXE_flash-mcp"))
+        .env("FLASH_DATA_DIR", data_dir.path())
+        .env("FLASH_DASHBOARD_ENABLED", "0")
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .spawn()
+        .expect("start flash-mcp with stderr closed");
+
+    // 30s, not 10s: a fresh FLASH_DATA_DIR pays first-run embedding-runtime
+    // warm-up before the stdin loop is even reached (measured ~18.7s cold on
+    // an arm64 dev machine, exit code 0). The behavior assertion is unchanged
+    // — clean exit on closed stderr + stdin EOF — the deadline just has to be
+    // longer than legitimate cold start or the test fails spuriously.
+    let deadline = Instant::now() + Duration::from_secs(30);
+    loop {
+        if let Some(status) = child.try_wait().expect("poll flash-mcp") {
+            assert!(
+                status.success(),
+                "closed stderr plus stdin EOF must be a clean shutdown, got {status}"
+            );
+            return;
+        }
+        if Instant::now() >= deadline {
+            let _ = child.kill();
+            let _ = child.wait();
+            panic!("flash-mcp did not exit after stdin EOF");
+        }
+        thread::sleep(Duration::from_millis(20));
+    }
+}

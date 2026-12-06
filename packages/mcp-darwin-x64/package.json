@@ -1,0 +1,21 @@
+{
+  "name": "@flash/mcp-darwin-x64",
+  "version": "0.1.0",
+  "description": "Platform binary for flash-mcp-server (do not install directly).",
+  "author": "elkaix",
+  "license": "MIT",
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elkholy90/flash.git"
+  },
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "bin/"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.elkholy90/flash",
+  "title": "Flash",
+  "description": "Local Rust MCP safety kernel, pre-execution command guardrails, signed BLAKE3 audit log, and zero-vector causal memory.",
+  "websiteUrl": "https://github.com/elkholy90/flash",
+  "repository": {
+    "url": "https://github.com/elkholy90/flash",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "flash-mcp-server",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "flash-public-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "author": "elkaix",
+  "license": "MIT",
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elkholy90/flash.git",
+    "directory": "workers/flash-public-mcp"
+  }
+}

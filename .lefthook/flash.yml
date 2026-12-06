@@ -1,0 +1,16 @@
+# Remote Lefthook configuration for Flash safety and proof-carrying checks.
+# Add to any repository's lefthook.yml via:
+# remotes:
+#   - git_url: https://github.com/elkholy90/flash
+#     configs:
+#       - .lefthook/flash.yml
+
+pre-commit:
+  commands:
+    flash-shield:
+      run: flash shield --base HEAD --sarif-out /tmp/flash-shield.sarif --fail-on-finding
+
+pre-push:
+  commands:
+    flash-verify-proof:
+      run: flash verify-proof --repo .

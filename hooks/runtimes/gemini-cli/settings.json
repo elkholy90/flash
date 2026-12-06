@@ -1,0 +1,90 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime gemini-cli --event SessionStart",
+            "timeout": 15000,
+            "name": "flash-session-start"
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime gemini-cli --event BeforeAgent",
+            "timeout": 15000,
+            "name": "flash-before-agent"
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime gemini-cli --event BeforeTool",
+            "timeout": 15000,
+            "name": "flash-before-tool"
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime gemini-cli --event AfterTool",
+            "timeout": 15000,
+            "name": "flash-after-tool"
+          }
+        ]
+      }
+    ],
+    "PreCompress": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime gemini-cli --event PreCompress",
+            "timeout": 15000,
+            "name": "flash-pre-compress"
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime gemini-cli --event AfterAgent",
+            "timeout": 15000,
+            "name": "flash-after-agent"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime gemini-cli --event SessionEnd",
+            "timeout": 15000,
+            "name": "flash-session-end"
+          }
+        ]
+      }
+    ]
+  }
+}

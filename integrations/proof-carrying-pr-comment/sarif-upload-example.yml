@@ -1,0 +1,29 @@
+name: Flash Shield SARIF & Proof-Carrying PR
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  flash-security-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Verify Offline Proof-Carrying PR
+        uses: elkholy90/flash/actions/proof-carrying-pr@v0.1.0
+
+      - name: Run Flash Shield SARIF Scan
+        uses: elkholy90/flash@v0.1.0
+        with:
+          mode: shield
+          base_sha: ${{ github.event.pull_request.base.sha }}
+          head_sha: ${{ github.event.pull_request.head.sha }}
+          upload_sarif: "true"

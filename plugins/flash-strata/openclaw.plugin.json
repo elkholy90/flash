@@ -1,0 +1,15 @@
+{
+  "id": "flash-strata",
+  "name": "Flash Strata",
+  "version": "0.1.0",
+  "description": "The Causal Proof Engine's kernel for coding agents: Strata, a signed append-only log where every write passes a gate and comes back with a replayable receipt. Tools: ingest, exact-handle recall, causal root-cause walks, composition leads, log verification, stats. Requires the flash CLI (4.0+).",
+  "kind": "memory",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

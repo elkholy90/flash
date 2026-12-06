@@ -1,0 +1,48 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "flash-prompt-recall",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime kiro --event UserPromptSubmit"
+      }
+    },
+    {
+      "name": "flash-pre-tool-guard",
+      "trigger": "PreToolUse",
+      "matcher": ".*",
+      "action": {
+        "type": "command",
+        "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime kiro --event PreToolUse"
+      }
+    },
+    {
+      "name": "flash-post-tool-reflex",
+      "trigger": "PostToolUse",
+      "matcher": ".*",
+      "action": {
+        "type": "command",
+        "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime kiro --event PostToolUse"
+      }
+    },
+    {
+      "name": "flash-post-file-save",
+      "trigger": "PostFileSave",
+      "matcher": ".*",
+      "action": {
+        "type": "command",
+        "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime kiro --event PostFileSave"
+      }
+    },
+    {
+      "name": "flash-session-end",
+      "trigger": "SessionEnd",
+      "action": {
+        "type": "command",
+        "command": "node ~/.flash/memory/hooks/flash-bridge.cjs --runtime kiro --event SessionEnd"
+      }
+    }
+  ]
+}

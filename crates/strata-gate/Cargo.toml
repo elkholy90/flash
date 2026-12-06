@@ -1,0 +1,19 @@
+[package]
+name = "strata-gate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Strata gate runtime: the model proposes, the deterministic checker decides; change+verdict land as one signed record"
+publish = false
+
+[dependencies]
+# borsh >= 1.8 no longer enables `derive` by default.
+borsh = { version = "1", features = ["derive"] }
+blake3 = "1"
+
+[lints]
+workspace = true

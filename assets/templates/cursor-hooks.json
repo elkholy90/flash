@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeTabFileRead": [
+      {
+        "command": "flash doctor --repo . --context-rot",
+        "failClosed": true
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "flash lease status",
+        "failClosed": false
+      }
+    ]
+  }
+}

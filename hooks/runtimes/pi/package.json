@@ -1,0 +1,14 @@
+{
+  "name": "flash-pi-hooks",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Flash 6-tool Cognitive Autopilot, Call Coach, Zero-Prompt Recall, Anti-Spiral, and PreToolUse safety gate extension for Pi.",
+  "author": "elkaix",
+  "license": "MIT",
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elkholy90/flash.git",
+    "directory": "hooks/runtimes/pi"
+  }
+}

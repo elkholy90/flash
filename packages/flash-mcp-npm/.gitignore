@@ -1,0 +1,11 @@
+# Downloaded binaries (installed via postinstall)
+bin/flash
+bin/flash.exe
+bin/flash-mcp
+bin/flash-mcp.exe
+bin/flash-restore
+bin/flash-restore.exe
+bin/flash-upgrade
+bin/flash-upgrade.exe
+bin/*.tar.gz
+bin/*.zip

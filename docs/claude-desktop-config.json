@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "flash": {
+      "command": "<absolute path from which flash-mcp>"
+    }
+  }
+}

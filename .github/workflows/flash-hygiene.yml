@@ -1,0 +1,92 @@
+name: Flash Memory Hygiene
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      commits:
+        description: "Number of commits to scan for RETRACE oscillation hotspots"
+        required: false
+        default: "500"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  hygiene:
+    name: Flash Weekly Memory Hygiene & RETRACE Oscillation Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: flash-causal-gate
+
+      - name: Build local Flash CLI
+        run: cargo build --release -p flash-mcp --bin flash
+
+      - name: Run Deterministic Memory Hygiene & RETRACE Audit
+        shell: bash
+        env:
+          COMMITS: ${{ github.event.inputs.commits || '500' }}
+        run: |
+          ./target/release/flash hygiene \
+            --repo "$GITHUB_WORKSPACE" \
+            --commits "$COMMITS" \
+            --markdown \
+            --out flash-hygiene.md
+          ./target/release/flash churn-map \
+            --repo "$GITHUB_WORKSPACE" \
+            --commits "$COMMITS" \
+            --out flash-churn-map.svg
+          cat flash-hygiene.md
+
+      - name: Upload RETRACE Code Churn Heatmap SVG Artifact
+        if: hashFiles('flash-churn-map.svg') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: flash-churn-map
+          path: flash-churn-map.svg
+          retention-days: 30
+
+      - name: Create or update pinned Weekly Hygiene Report Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('flash-hygiene.md', 'utf8');
+            const marker = '<!-- flash-hygiene -->';
+            const title = '🧹 Flash Weekly Memory Hygiene & RETRACE Oscillation Report';
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+            });
+            const existing = issues.find((i) => !i.pull_request && i.body && i.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }

@@ -1,0 +1,19 @@
+{
+  "name": "@flash/guard",
+  "version": "0.1.0",
+  "description": "Signed claim-verification SDK against Flash Strata memories (#420)",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "author": "elkaix",
+  "license": "MIT",
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elkholy90/flash.git",
+    "directory": "packages/flash-guard"
+  }
+}

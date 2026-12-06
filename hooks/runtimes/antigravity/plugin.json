@@ -1,0 +1,9 @@
+{
+  "name": "flash",
+  "version": "0.1.0",
+  "description": "Deterministic local memory, causal proof, and fail-closed safety nervous system for Antigravity.",
+  "author": "elkaix",
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": "https://github.com/elkholy90/flash",
+  "logo": "assets/logo.svg"
+}

@@ -1,0 +1,20 @@
+# Air-Gapped Sovereign Dev Container (Zero Network, Zero Cloud, Scratch Runtime)
+# Build: docker build -f Dockerfile.airgap -t ghcr.io/elkholy90/flash:airgap .
+# Run:   docker run --rm --network=none -v "$PWD:/repo:ro" ghcr.io/elkholy90/flash:airgap shield --repo /repo --base HEAD~1 --head HEAD
+
+FROM rust:1.91-alpine AS builder
+RUN apk add --no-cache musl-dev pkgconfig
+WORKDIR /src
+COPY . .
+RUN cargo build --release --locked --target x86_64-unknown-linux-musl -p flash-mcp --bin flash \
+    && strip target/x86_64-unknown-linux-musl/release/flash
+
+FROM scratch
+LABEL org.opencontainers.image.title="Flash Air-Gapped Causal Proof Engine"
+LABEL org.opencontainers.image.description="Zero-network static Rust binary for deterministic PR verification, Unicode/secret shielding, and Strata cryptographic audit trails."
+LABEL org.opencontainers.image.vendor="elkaix"
+LABEL org.opencontainers.image.authors="elkaix"
+LABEL org.opencontainers.image.licenses="MIT"
+LABEL org.opencontainers.image.source="https://github.com/elkholy90/flash"
+COPY --from=builder /src/target/x86_64-unknown-linux-musl/release/flash /flash
+ENTRYPOINT ["/flash"]

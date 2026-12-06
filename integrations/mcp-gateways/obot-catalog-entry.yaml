@@ -1,0 +1,30 @@
+apiVersion: obot.ai/v1
+kind: MCPServerCatalogEntry
+metadata:
+  name: flash
+  labels:
+    category: security-and-memory
+    runtime: rust
+    network-egress: none
+spec:
+  displayName: Flash
+  description: Local Rust safety kernel, 102 pre-execution command guardrails, tamper-evident BLAKE3 audit log, and deterministic zero-vector cross-session memory for AI coding agents.
+  homepage: https://elkholy90.github.io/flash/
+  repository: https://github.com/elkholy90/flash
+  license: MIT
+  transport: stdio
+  command: flash-mcp
+  args: []
+  tools:
+    - session
+    - remember
+    - recall
+    - causal_walk
+    - curate
+    - precedent
+  compliance:
+    - OWASP-ASI01-ASI09
+    - CSA-MAESTRO
+    - NIST-CAISI
+    - SOC2-Audit-Log
+    - EU-AI-Act-Article-12-14

@@ -1,0 +1,36 @@
+{
+  "name": "flash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic Operating System, Safety Kernel, and Zero-Vector Causal Memory Engine for AI Agents. Enforces BLAKE3 hash-chained audit logs, out-of-band Operator execution gates, and deterministic retrieval in Rust.",
+  "keywords": [
+    "agent-os",
+    "deterministic-operating-system",
+    "ai-agents",
+    "safety-kernel",
+    "agent-governance",
+    "causal-memory",
+    "zero-vector",
+    "mcp-server",
+    "rust"
+  ],
+  "author": "elkaix",
+  "license": "MIT",
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elkholy90/flash"
+  },
+  "scripts": {
+    "build:mcp": "cargo build --release --package flash-mcp",
+    "test": "cargo test --workspace",
+    "lint": "cargo clippy -- -D warnings",
+    "fmt": "cargo fmt"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

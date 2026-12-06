@@ -1,0 +1,84 @@
+name: "Flash Causal Gate & Shield"
+author: "elkaix"
+description: "Deterministic local Rust PR gate with SARIF 2.1.0 for zombie regressions, secrets, Unicode smuggling & safety checks."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  mode:
+    description: "Gate mode to run: shield, pr-audit, or both"
+    required: false
+    default: "both"
+  base_sha:
+    description: "Base commit SHA"
+    required: true
+  head_sha:
+    description: "Head commit SHA"
+    required: false
+    default: "HEAD"
+  upload_sarif:
+    description: "Upload SARIF 2.1.0 results to GitHub Code Scanning"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Rust toolchain
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Cache compiled Flash binary
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+          ${{ github.action_path }}/target/release/flash
+        key: flash-bin-${{ runner.os }}-${{ hashFiles(format('{0}/Cargo.lock', github.action_path)) }}
+
+    - name: Build Flash binary if not cached
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        if [ ! -x target/release/flash ]; then
+          cargo build --release -p flash-mcp --bin flash
+        fi
+
+    - name: Run Flash Shield (Unicode, Secrets, Rust/Py/TS Rules, Biba)
+      if: inputs.mode == 'shield' || inputs.mode == 'both'
+      shell: bash
+      run: |
+        "${{ github.action_path }}/target/release/flash" shield \
+          --repo "$GITHUB_WORKSPACE" \
+          --base "${{ inputs.base_sha }}" \
+          --head "${{ inputs.head_sha }}" \
+          --markdown --out flash-shield.md \
+          --sarif-out flash-shield.sarif \
+          --fail-on-finding
+
+    - name: Run Flash Causal Gate (Zombie Patch-ID & Chesterton's Fence)
+      if: inputs.mode == 'pr-audit' || inputs.mode == 'both'
+      shell: bash
+      run: |
+        "${{ github.action_path }}/target/release/flash" pr-audit \
+          --repo "$GITHUB_WORKSPACE" \
+          --base "${{ inputs.base_sha }}" \
+          --head "${{ inputs.head_sha }}" \
+          --markdown --out flash-causal-gate.md \
+          --sarif-out flash-causal-gate.sarif \
+          --fail-on-zombie
+
+    - name: Upload Shield SARIF to GitHub Code Scanning
+      if: always() && inputs.upload_sarif == 'true' && hashFiles('flash-shield.sarif') != ''
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: flash-shield.sarif
+        category: flash-shield
+
+    - name: Upload Causal Gate SARIF to GitHub Code Scanning
+      if: always() && inputs.upload_sarif == 'true' && hashFiles('flash-causal-gate.sarif') != ''
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: flash-causal-gate.sarif
+        category: flash-causal-gate

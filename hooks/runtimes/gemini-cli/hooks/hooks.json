@@ -1,0 +1,90 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "name": "flash-session-start",
+            "type": "command",
+            "command": "node \"${extensionPath}/../../../packages/flash-init/hooks/flash-bridge.cjs\" --runtime gemini-cli --event SessionStart",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "name": "flash-before-agent",
+            "type": "command",
+            "command": "node \"${extensionPath}/../../../packages/flash-init/hooks/flash-bridge.cjs\" --runtime gemini-cli --event BeforeAgent",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "name": "flash-before-tool",
+            "type": "command",
+            "command": "node \"${extensionPath}/../../../packages/flash-init/hooks/flash-bridge.cjs\" --runtime gemini-cli --event BeforeTool",
+            "timeout": 15000
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "name": "flash-after-tool",
+            "type": "command",
+            "command": "node \"${extensionPath}/../../../packages/flash-init/hooks/flash-bridge.cjs\" --runtime gemini-cli --event AfterTool",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "PreCompress": [
+      {
+        "hooks": [
+          {
+            "name": "flash-pre-compress",
+            "type": "command",
+            "command": "node \"${extensionPath}/../../../packages/flash-init/hooks/flash-bridge.cjs\" --runtime gemini-cli --event PreCompress",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "name": "flash-after-agent",
+            "type": "command",
+            "command": "node \"${extensionPath}/../../../packages/flash-init/hooks/flash-bridge.cjs\" --runtime gemini-cli --event AfterAgent",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "name": "flash-session-end",
+            "type": "command",
+            "command": "node \"${extensionPath}/../../../packages/flash-init/hooks/flash-bridge.cjs\" --runtime gemini-cli --event SessionEnd",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

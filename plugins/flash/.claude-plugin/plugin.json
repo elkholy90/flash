@@ -1,0 +1,19 @@
+{
+  "name": "flash",
+  "displayName": "Flash",
+  "version": "7.1.1",
+  "description": "Causal Proof Engine for Claude Code. Starts the Flash MCP server and loads the Reflex hook fragments.",
+  "author": {
+    "name": "elkaix"
+  },
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": "https://github.com/elkholy90/flash",
+  "license": "MIT",
+  "keywords": ["flash", "mcp", "memory", "strata", "reflex", "operator"],
+  "hooks": [
+    "./hooks/settings.rules.fragment.json",
+    "./hooks/settings.preflight.fragment.json",
+    "./hooks/settings.sanhedrin.fragment.json"
+  ],
+  "mcpServers": "./mcp/flash.json"
+}

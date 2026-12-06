@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flash-client"
+version = "0.1.0"
+description = "Zero-config Python SDK and framework adapters (LangChain, CrewAI, LlamaIndex, AutoGen) for Flash Causal Proof Engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "elkaix" }]
+dependencies = []
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.2"]
+crewai = ["crewai>=0.50"]
+llamaindex = ["llama-index-core>=0.10"]
+autogen = ["pyautogen>=0.2"]
+all = ["langchain-core>=0.2", "crewai>=0.50", "llama-index-core>=0.10", "pyautogen>=0.2"]
+
+[project.urls]
+Homepage = "https://github.com/elkholy90/flash"
+Repository = "https://github.com/elkholy90/flash"
+Issues = "https://github.com/elkholy90/flash/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flash_client*"]

@@ -1,0 +1,59 @@
+{
+  "name": "@flash/init",
+  "version": "0.1.0",
+  "description": "Local memory setup for AI agents: merge MCP connections and memory hooks, with native Rust pre-tool gate",
+  "bin": {
+    "flash-init": "bin/init.js"
+  },
+  "keywords": [
+    "flash",
+    "mcp",
+    "ai-agents",
+    "causal-proof-engine",
+    "claude",
+    "copilot",
+    "cursor",
+    "opencode",
+    "xcode",
+    "jetbrains",
+    "windsurf",
+    "init",
+    "installer"
+  ],
+  "author": "elkaix",
+  "license": "MIT",
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elkholy90/flash.git",
+    "directory": "packages/flash-init"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "@flash/mcp-darwin-arm64": "0.1.0",
+    "@flash/mcp-darwin-x64": "0.1.0",
+    "@flash/mcp-linux-arm64": "0.1.0",
+    "@flash/mcp-linux-arm64-musl": "0.1.0",
+    "@flash/mcp-linux-x64": "0.1.0",
+    "@flash/mcp-linux-x64-musl": "0.1.0",
+    "@flash/mcp-win32-arm64": "0.1.0",
+    "@flash/mcp-win32-x64": "0.1.0"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "hooks/agy-bridge.cjs",
+    "hooks/agy-hooks.json",
+    "hooks/agy-plugin",
+    "hooks/flash-bridge.cjs",
+    "hooks/stop-memory.cjs",
+    "hooks/memory.cjs",
+    "hooks/reflex.cjs",
+    "hooks/guard.cjs"
+  ],
+  "scripts": {
+    "test": "node --test --test-concurrency=4 test/*.test.js"
+  }
+}

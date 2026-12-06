@@ -1,0 +1,32 @@
+{
+  "manifest_version": "0.2",
+  "name": "flash",
+  "display_name": "Flash",
+  "version": "0.1.0",
+  "description": "The Causal Proof Engine and operating system for AI agents. Strata, a signed append-only log, is the kernel. Zero vectors, zero RAG: a failure is traced back to its cause along recorded links, and every answer carries its proof. Runs on your machine.",
+  "author": {
+    "name": "elkaix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elkholy90/flash"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/flash-mcp-darwin-arm64",
+    "mcp_config": {
+      "command": "${__dirname}/server/flash-mcp-darwin-arm64",
+      "args": [],
+      "env": {},
+      "platform_overrides": {
+        "win32": {
+          "command": "${__dirname}/server/flash-mcp-win32-x64.exe"
+        },
+        "linux": {
+          "command": "${__dirname}/server/flash-mcp-linux-x64"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "flash-hooks",
+  "name": "Flash Full Cognitive & Operator Hook Suite",
+  "version": "0.1.0",
+  "description": "Wires OpenClaw before_tool_call, after_tool_call, before_prompt_build, and agent_end into Flash's Operator Gate, Call Coach, Zero-Prompt Recall, Anti-Spiral, and Strata receipts.",
+  "kind": "memory-security",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

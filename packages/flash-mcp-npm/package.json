@@ -1,0 +1,60 @@
+{
+  "name": "flash-mcp-server",
+  "version": "0.1.0",
+  "mcpName": "io.github.elkholy90/flash",
+  "description": "Deterministic Operating System, Safety Kernel, and Zero-Vector Causal Memory Engine for AI Agents. Enforces BLAKE3 hash-chained audit logs, out-of-band Operator execution gates, and deterministic retrieval in Rust.",
+  "bin": {
+    "flash-mcp-server": "bin/flash-mcp.js",
+    "flash-mcp": "bin/flash-mcp.js",
+    "flash": "bin/flash.js",
+    "flash-restore": "bin/flash-restore.js",
+    "flash-upgrade": "bin/flash-upgrade.js"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:pnpm-global-install": "node --test tests/pnpm-global-install.test.js"
+  },
+  "keywords": [
+    "agent-os",
+    "deterministic-operating-system",
+    "ai-agents",
+    "safety-kernel",
+    "agent-governance",
+    "causal-memory",
+    "zero-vector",
+    "mcp-server",
+    "rust",
+    "mcp",
+    "model-context-protocol",
+    "memory",
+    "agent-memory",
+    "claude-code",
+    "cursor",
+    "codex",
+    "local-first",
+    "audit-log",
+    "root-cause-analysis",
+    "strata",
+    "fsrs",
+    "flash"
+  ],
+  "author": "elkaix",
+  "license": "MIT",
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elkholy90/flash.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ]
+}

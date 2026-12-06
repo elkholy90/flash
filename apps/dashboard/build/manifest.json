@@ -1,0 +1,19 @@
+{
+	"name": "Flash Memory Dashboard",
+	"short_name": "Flash",
+	"description": "The shell for Flash, the operating system for AI agents: the log, its receipts and causal walks",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#050510",
+	"theme_color": "#050510",
+	"icons": [
+		{
+			"src": "/favicon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any maskable"
+		}
+	],
+	"categories": ["developer", "utilities"],
+	"orientation": "any"
+}

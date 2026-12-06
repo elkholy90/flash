@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="24" viewBox="0 0 115 24" role="img" aria-label="Pi: MCP + Hooks">
+  <title>Pi: MCP + Hooks</title>
+  <defs>
+    <clipPath id="pill">
+      <rect width="115" height="24" rx="5.5"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#pill)">
+    <rect width="44" height="24" fill="#0B171B"/>
+    <rect x="44" width="71" height="24" fill="#0B2520"/>
+    <line x1="44" y1="0" x2="44" y2="24" stroke="#1E3534" stroke-width="1"/>
+  </g>
+  <rect x="0.5" y="0.5" width="114" height="23" rx="5" fill="none" stroke="#1F423B" stroke-width="1"/>
+  <svg x="8" y="5" width="14" height="14" viewBox="0 0 24 24" fill="#29F2A9"><path d="M3.2 5.4h17.6a1.1 1.1 0 0 1 0 2.2h-2.5v9.2c0 1.45.55 2.05 1.4 2.05.45 0 .85-.12 1.18-.32a.95.95 0 0 1 .98 1.62c-.72.46-1.62.73-2.66.73-2.18 0-3.45-1.38-3.45-3.95V7.6h-5.3v7.2c0 2.72-.88 4.92-2.65 6.08a1.1 1.1 0 1 1-1.22-1.83c1.12-.74 1.62-2.2 1.62-4.25V7.6H3.2a1.1 1.1 0 1 1 0-2.2Z"/></svg>
+  <text x="27" y="15.7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#F0FDFB">Pi</text>
+  <text x="79.5" y="15.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#5BF7BE" text-anchor="middle">MCP + Hooks</text>
+</svg>

@@ -1,0 +1,18 @@
+[package]
+name = "strata-episodic"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Deterministic source-preserving episodic, temporal, and stratigraphic memory operators"
+publish = false
+
+[dependencies]
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+
+[lints]
+workspace = true

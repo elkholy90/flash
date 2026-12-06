@@ -1,0 +1,36 @@
+{
+  "name": "@flash/client",
+  "version": "0.1.0",
+  "description": "Zero-config TypeScript/Node SDK and Vercel AI SDK / Letta adapters for Flash Causal Proof Engine",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./vercel-ai": {
+      "types": "./adapters/vercel-ai.d.ts",
+      "import": "./adapters/vercel-ai.js"
+    },
+    "./letta": {
+      "types": "./adapters/letta.d.ts",
+      "import": "./adapters/letta.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "author": "elkaix",
+  "license": "MIT",
+  "homepage": "https://github.com/elkholy90/flash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elkholy90/flash.git",
+    "directory": "packages/flash-client"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

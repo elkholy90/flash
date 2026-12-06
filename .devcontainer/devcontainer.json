@@ -1,0 +1,12 @@
+{
+  "name": "Flash Live Causal Proof Sandbox",
+  "image": "mcr.microsoft.com/devcontainers/rust:1-1-bookworm",
+  "postCreateCommand": "cargo build --release -p flash-mcp --bin flash && ln -sf \"$PWD/target/release/flash\" /usr/local/bin/flash && flash redteam && flash card --repo . --since 7d",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer"
+      ]
+    }
+  }
+}

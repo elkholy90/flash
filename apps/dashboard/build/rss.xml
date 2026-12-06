@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Flash Releases, Benchmarks, and Security Notes</title>
+    <link>https://elkholy90.github.io/flash/</link>
+    <atom:link href="https://elkholy90.github.io/flash/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Local Rust safety guardrails, tamper-evident BLAKE3 audit logs, and deterministic agent memory benchmarks from 2026-12-03 at https://github.com/elkholy90/flash.</description>
+    <language>en-us</language>
+    <item>
+      <title>Flash v0.1.0: Active Memory-Compiled Rule Enforcement, Lightspeed O(1) Engine &amp; Linux Build Fix</title>
+      <link>https://elkholy90.github.io/flash/hooks/</link>
+      <guid isPermaLink="true">https://elkholy90.github.io/flash/hooks/</guid>
+      <pubDate>Thu, 03 Dec 2026 19:45:00 GMT</pubDate>
+      <description>Flash v0.1.0 adds O(1) active memory-compiled rule enforcement in PreToolUse and Stop hooks via flash-rules, advances local retrieval pipelines, hardens Iron Wall lint checks, and updates Ubuntu 22.04 release builds to stock toolchain packages.</description>
+    </item>
+    <item>
+      <title>Flash vs Cognee, claude-mem, Supermemory, Letta, and MCP Security Scanners</title>
+      <link>https://elkholy90.github.io/flash/vs/</link>
+      <guid isPermaLink="true">https://elkholy90.github.io/flash/vs/</guid>
+      <pubDate>Thu, 03 Dec 2026 19:30:00 GMT</pubDate>
+      <description>Side-by-side architecture and benchmark breakdown comparing Flash against Mem0, Zep, Graphiti, Cognee MCP, claude-mem, Supermemory, Letta, nono, Skylos, and Snyk agent-scan.</description>
+    </item>
+    <item>
+      <title>Flash v0.1.0: Native Rust Hooks, Windows Named Pipes, and CPU-Only Benchmarks</title>
+      <link>https://elkholy90.github.io/flash/benchmarks/</link>
+      <guid isPermaLink="true">https://elkholy90.github.io/flash/benchmarks/</guid>
+      <pubDate>Sun, 29 Nov 2026 07:36:33 GMT</pubDate>
+      <description>Flash v0.1.0 ships the sub-10ms native Rust flash-hook binary alongside verified CPU-only scores of 97.6% on InMind, 97.66% Any@5 on LongMemEval-S, and 93.95% Sess@5 on LoCoMo-10.</description>
+    </item>
+    <item>
+      <title>Comparing Flash and Mem0 Without Vector Databases or Embedding Costs</title>
+      <link>https://elkholy90.github.io/flash/vs/mem0/</link>
+      <guid isPermaLink="true">https://elkholy90.github.io/flash/vs/mem0/</guid>
+      <pubDate>Sun, 29 Nov 2026 07:00:00 GMT</pubDate>
+      <description>How deterministic exact handles, BM25, and BLAKE3 Strata receipts replace OpenAI embeddings, Qdrant, and LLM extraction loops.</description>
+    </item>
+    <item>
+      <title>Stopping Claude Code and Cursor Destructive Commands With flash-hook</title>
+      <link>https://elkholy90.github.io/flash/hooks/</link>
+      <guid isPermaLink="true">https://elkholy90.github.io/flash/hooks/</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 GMT</pubDate>
+      <description>How 102 deterministic pre-execution rules block git reset --hard, supply-chain script execution, test exit-code masking, and secret leaks before commands run.</description>
+    </item>
+    <item>
+      <title>Offline in-toto DSSE Proof-Carrying Pull Requests for Coding Agents</title>
+      <link>https://elkholy90.github.io/flash/proof-carrying-pr/</link>
+      <guid isPermaLink="true">https://elkholy90.github.io/flash/proof-carrying-pr/</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 GMT</pubDate>
+      <description>Bind local test runs and safety stops to git tree hashes in signed Ed25519 in-toto Statement v1 bundles verified offline in GitHub Actions.</description>
+    </item>
+  </channel>
+</rss>

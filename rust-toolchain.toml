@@ -1,0 +1,9 @@
+# Pin the toolchain explicitly so CI, release builds, and coding agents all compile
+# and lint against the exact same Rust 1.100.1 (Rust 2024 edition) baseline.
+# Without this, CI floats to whatever stable is newest and a compiler update can
+# turn main red with no code change.
+#
+# Bump this deliberately after running the workspace Clippy Iron Wall + tests.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]

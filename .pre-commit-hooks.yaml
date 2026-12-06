@@ -1,0 +1,15 @@
+- id: flash-shield
+  name: Flash Shield (Secrets, Unicode Smuggling & Safety Gate)
+  description: Deterministic local Rust scanner for secrets, concealed Unicode/Bidi smuggling, and safety regressions.
+  entry: flash shield
+  language: system
+  pass_filenames: false
+  always_run: true
+
+- id: flash-verify-proof
+  name: Flash Proof-Carrying Commit Verifier
+  description: Offline verifier for in-toto Statement v1 DSSE test witness bundles signed by pinned did:key identities.
+  entry: flash verify-proof
+  language: system
+  pass_filenames: false
+  stages: [pre-push]

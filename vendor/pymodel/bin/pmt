@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+"""PyModel console shim, run against the vendored package."""
+
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+from pymodel.pmt import main
+
+main()

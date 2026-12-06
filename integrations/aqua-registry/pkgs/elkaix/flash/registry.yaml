@@ -1,0 +1,27 @@
+packages:
+  - type: github_release
+    repo_owner: elkaix
+    repo_name: flash
+    description: Local Rust safety kernel, 102 pre-execution command guardrails, signed BLAKE3 audit log, and deterministic cross-session memory for AI coding agents
+    asset: flash-mcp-{{.Arch}}-{{.OS}}.{{.Format}}
+    format: tar.gz
+    replacements:
+      amd64: x86_64
+      arm64: aarch64
+      darwin: apple-darwin
+      linux: unknown-linux-gnu
+      windows: pc-windows-msvc
+    overrides:
+      - goos: windows
+        format: zip
+    files:
+      - name: flash-mcp
+      - name: flash-hook
+    checksum:
+      type: github_release
+      asset: "{{.Asset}}.sha256"
+      algorithm: sha256
+    supported_envs:
+      - darwin
+      - linux
+      - windows/amd64

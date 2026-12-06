@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flash-runtime"
+version = "0.1.0"
+description = "Explicit retained-context integration for caller-owned model runtimes"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "elkaix" }]
+
+# Test-only toolchain: PyModel, for the model-based retention test.
+#
+# Deliberately not declared under `dependencies` or an extra: the upstream
+# release is Python 2 and is not installable on the interpreters this package
+# targets, and it is not needed to install or run this package. The vendored,
+# Python-3-ported copy is used straight from the repo tree, which
+# `tests/test_packet_retention.py` puts on `sys.path` itself. Nothing at runtime
+# imports it. See `vendor/pymodel/VENDORED.md`.
+
+[project.urls]
+Homepage = "https://github.com/elkholy90/flash"
+Repository = "https://github.com/elkholy90/flash"
+Issues = "https://github.com/elkholy90/flash/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flash_runtime*"]

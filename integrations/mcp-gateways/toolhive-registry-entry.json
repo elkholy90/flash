@@ -1,0 +1,40 @@
+{
+  "name": "flash",
+  "description": "Local Rust safety kernel, 102 pre-execution command guardrails, tamper-evident BLAKE3 audit log, and deterministic zero-vector cross-session memory for AI coding agents.",
+  "tier": "Community",
+  "status": "Active",
+  "transport": "stdio",
+  "repository_url": "https://github.com/elkholy90/flash",
+  "homepage_url": "https://elkholy90.github.io/flash/",
+  "license": "MIT",
+  "tags": [
+    "security",
+    "guardrails",
+    "memory",
+    "audit-log",
+    "in-toto",
+    "dsse",
+    "rust",
+    "local-first"
+  ],
+  "tools": [
+    "session",
+    "remember",
+    "recall",
+    "causal_walk",
+    "curate",
+    "precedent"
+  ],
+  "permissions": {
+    "network": {
+      "outbound": {
+        "allow_host": []
+      }
+    }
+  },
+  "provenance": {
+    "sigstore_url": "https://github.com/elkholy90/flash/releases/tag/v0.1.0",
+    "repository_uri": "https://github.com/elkholy90/flash",
+    "metadata_url": "https://elkholy90.github.io/flash/.well-known/mcp/server-card.json"
+  }
+}

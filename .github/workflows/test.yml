@@ -1,0 +1,307 @@
+name: Test Suite
+
+on:
+  push:
+    branches: [main, v4, release/**]
+  pull_request:
+    branches: [main, v4, release/**]
+  merge_group:
+
+concurrency:
+  group: test-suite-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  FLASH_TEST_MOCK_EMBEDDINGS: "1"
+
+jobs:
+  hook-tests:
+    name: Hook Tests
+    # setup-python has no 3.9 build for the ubuntu-latest image (26.04); pin to 24.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - run: python3 -m unittest discover -s tests/hooks -p 'test_*.py'
+      - run: python3 -m py_compile hooks/sanhedrin-local.py tests/hooks/test_sanhedrin_claim_mode.py
+      - run: bash -n hooks/sanhedrin.sh scripts/install-sandwich.sh scripts/check-sandwich-prereqs.sh
+
+  operator-lite:
+    name: Native Rust Gate (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+          - os: macos-latest
+          - os: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: nextest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run native Rust gate, rules & proptest suites via cargo-nextest (zero skips)
+        shell: bash
+        run: |
+          cargo nextest run --profile ci -p flash-hook -p flash-rules
+          PY=python3
+          command -v python3 >/dev/null 2>&1 || PY=python
+          "$PY" scripts/check-nextest-junit.py target/nextest/ci/junit.xml
+          cargo test -p flash-mcp --lib native_
+      - name: Build flash CLI and enforce offline gate + release latency budget
+        shell: bash
+        run: |
+          cargo build --release -p flash-hook --bin flash-hook
+          cargo build -p flash-mcp --bin flash
+          ext=""
+          if [ "${{ runner.os }}" = "Windows" ]; then ext=".exe"; fi
+          export FLASH_HOOK_BIN="$PWD/target/release/flash-hook${ext}"
+          "$FLASH_HOOK_BIN" --version
+          node scripts/check-hook-latency.mjs
+          "./target/debug/flash${ext}" gate test
+          "./target/debug/flash${ext}" gate status
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace --lib
+
+  mcp-tests:
+    name: MCP E2E Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@v2
+      - run: |
+          cargo test -p flash-mcp \
+            --test boot_no_network \
+            --test stdio_shutdown \
+            --test secret_gate_stdio \
+            --test selftest_stdio \
+            --test smart_ingest_proof_stdio \
+            --test strata_stdio_receipt_project \
+            --test unavailable_stdio \
+            --test attach_stdio \
+            --test v3_dispatch
+
+  journey-tests:
+    name: User Journey Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [unit-tests]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@v2
+      - run: |
+          cargo test -p flash-mcp \
+            --test full_flow_stdio \
+            --test causal_walk_stdio \
+            --test forgotten_lesson_stdio \
+            --test ghostlink_stdio \
+            --test intention_stdio \
+            --test dedup_policy_stdio \
+            --test dream_compile_stdio \
+            --test reviewed_at_stdio \
+            --test cli_strata \
+            --test cli_sandwich_install \
+            --test rules_hook_cli
+          cargo test -p flash-upgrade
+
+  antigravity-hooks-e2e:
+    name: Antigravity 6-Tool E2E Hooks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build v7 flash-hook, flash & flash-mcp binaries
+        run: |
+          cargo build -p flash-hook --bin flash-hook
+          cargo build -p flash-mcp --bins
+      - name: Run ALL 8 live-binary hook E2E suites (zero unexpected skips)
+        shell: bash
+        run: |
+          ext=""
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            ext=".exe"
+            export FLASH_HOOK_DEADLINE_MS=2500
+            export FLASH_NATIVE_HOOK_BUDGET_MS=3500
+          else
+            export FLASH_HOOK_DEADLINE_MS=1000
+            export FLASH_NATIVE_HOOK_BUDGET_MS=1500
+          fi
+          export FLASH_HOOK_BIN="$PWD/target/debug/flash-hook${ext}"
+          export FLASH_MCP_BIN="$PWD/target/debug/flash-mcp${ext}"
+          export FLASH_TEST_MCP_BIN="$PWD/target/debug/flash-mcp${ext}"
+          export FLASH_BIN="$PWD/target/debug/flash${ext}"
+          node scripts/ci-node-test.mjs \
+            --require-no-skips \
+            --allow-skip-pattern "2\\. Live Antigravity installation" \
+            packages/flash-init/test/antigravity-hooks-liveness.test.js \
+            packages/flash-init/test/multi-runtime-hooks.test.js \
+            packages/flash-init/test/nervous-system-5-organs-e2e.test.js \
+            packages/flash-init/test/active-memory-rules-e2e.test.js \
+            packages/flash-init/test/flash-organs-e2e.test.js \
+            packages/flash-init/test/frontier-hook-hardening-e2e.test.js \
+            packages/flash-init/test/memory-native.test.js \
+            packages/flash-init/test/memory-edge.test.js
+
+  mutants-hook:
+    name: PR-Diff Mutation Gate (flash-hook & flash-rules)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check if Rust hook or rule files changed
+        id: diff
+        shell: bash
+        run: |
+          git diff "origin/${{ github.base_ref }}...HEAD" -- crates/flash-hook/src crates/flash-rules/src > pr-hooks.diff
+          if [ -s pr-hooks.diff ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.changed == 'true'
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+      - if: steps.diff.outputs.changed == 'true'
+        uses: Swatinem/rust-cache@v2
+      - if: steps.diff.outputs.changed == 'true'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: nextest,cargo-mutants
+      - if: steps.diff.outputs.changed == 'true'
+        name: Run PR-diff mutation testing on modified hook & rule lines
+        shell: bash
+        run: |
+          cargo mutants \
+            --no-shuffle \
+            -j 2 \
+            --timeout 20 \
+            -vV \
+            --in-diff pr-hooks.diff \
+            --test-tool nextest \
+            -p flash-hook \
+            -p flash-rules
+
+  dashboard:
+    name: Dashboard Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile && pnpm --filter @flash/dashboard build
+      - name: "@flash/init: unit, setup & contract suites (zero unexpected skips)"
+        run: |
+          node scripts/ci-node-test.mjs \
+            --require-no-skips \
+            --allow-skip-pattern "receipts|story" \
+            packages/flash-init/test/album-share.test.js \
+            packages/flash-init/test/booking.test.js \
+            packages/flash-init/test/call-coach.test.js \
+            packages/flash-init/test/direct-attach.test.js \
+            packages/flash-init/test/guard-deny.test.js \
+            packages/flash-init/test/init-modes.test.js \
+            packages/flash-init/test/kernel.test.js \
+            packages/flash-init/test/memory-capture.test.js \
+            packages/flash-init/test/memory-rsb-shape.test.js \
+            packages/flash-init/test/memory-setup.test.js \
+            packages/flash-init/test/precedent.test.js \
+            packages/flash-init/test/raster.test.js \
+            packages/flash-init/test/replay.test.js \
+            packages/flash-init/test/six-tool-memory-hooks.test.js \
+            packages/flash-init/test/stage.test.js \
+            packages/flash-init/test/story.test.js
+
+  coverage:
+    name: Code Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.100.1
+          components: llvm-tools-preview
+      - uses: taiki-e/install-action@cargo-llvm-cov
+      - run: |
+          cargo build -p flash-hook --bin flash-hook
+          cargo build -p flash-mcp --bin flash-mcp --bin flash
+          cargo llvm-cov --workspace --lcov --output-path lcov.info
+      - uses: codecov/codecov-action@v5
+        with:
+          files: lcov.info
+
+  test-pass:
+    name: Test Suite Gate
+    if: always()
+    needs: [hook-tests, operator-lite, unit-tests, mcp-tests, journey-tests, antigravity-hooks-e2e, dashboard, mutants-hook]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify every required job passed without silent skip
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const needs = ${{ toJson(needs) }};
+            const optionalOnPush = new Set(['mutants-hook']);
+            const failed = [];
+            for (const [name, info] of Object.entries(needs)) {
+              const res = info && info.result;
+              if (res === 'success') continue;
+              if (res === 'skipped' && optionalOnPush.has(name) && context.eventName !== 'pull_request') continue;
+              failed.push(`${name}=${res}`);
+            }
+            if (failed.length > 0) {
+              core.setFailed(`Required Test Suite jobs did not pass: ${failed.join(', ')}`);
+            }

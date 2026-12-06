@@ -1,0 +1,22 @@
+{
+  "id": "flash",
+  "version": "0.1.0",
+  "name": "Flash MCP & Safety Kernel",
+  "documentationURL": "https://elkholy90.github.io/flash/",
+  "licenseURL": "https://github.com/elkholy90/flash/blob/main/LICENSE",
+  "description": "Installs the native Rust Flash MCP server and pre-execution safety hook binaries with SHA-256 verification.",
+  "options": {
+    "version": {
+      "type": "string",
+      "proposals": [
+        "latest",
+        "0.1.0"
+      ],
+      "default": "0.1.0",
+      "description": "Flash release version to install from GitHub Releases."
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils"
+  ]
+}

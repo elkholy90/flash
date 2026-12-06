@@ -1,0 +1,94 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main, v4, feat/cloud-sync-mvp]
+    paths:
+      - 'apps/dashboard/**'
+      - 'benchmarks/**'
+      - 'README.md'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; let an in-progress run finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      # GitHub Pages serves this project repo from the /flash/ subpath.
+      # The dashboard must be built with a matching base so every _app/ asset
+      # resolves instead of 404ing. FLASH_PUBLIC_SITE=1 emits static GEO
+      # landing, benchmark, comparison, and audit-log pages alongside the SPA.
+      FLASH_BASE_PATH: /flash
+      FLASH_PUBLIC_SITE: '1'
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build dashboard
+        run: pnpm --filter @flash/dashboard build
+
+      - name: Assemble site root
+        run: |
+          # The Pages project site is already served from /flash/, and the
+          # dashboard is built with base path /flash (FLASH_BASE_PATH), so
+          # its files go directly at the artifact root — the base path already
+          # accounts for the subpath. No extra subdirectory or redirect needed.
+          rm -rf _site
+          mkdir -p _site
+          cp -r apps/dashboard/build/* _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow (Bing and AI search crawlers)
+        continue-on-error: true
+        run: |
+          # The Pages host is whoever owns the publishing repository, so build it
+          # from the workflow context rather than hard-coding an account.
+          SITE_HOST="${{ github.repository_owner }}.github.io"
+          SITE_BASE="https://${SITE_HOST}/flash"
+          paths=("/" "/playground/" "/benchmarks/" "/vs/" "/vs/mem0/" "/vs/zep/"
+                 "/vs/cognee/" "/vs/claude-mem/" "/vs/supermemory/" "/vs/letta/"
+                 "/vs/mcp-security/" "/hooks/" "/proof-carrying-pr/" "/audit-log/"
+                 "/llms.txt" "/sitemap.xml")
+          urls=""
+          for p in "${paths[@]}"; do urls="${urls}\"${SITE_BASE}${p}\","; done
+          urls="${urls%,}"
+          curl -fsSL -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{
+              \"host\": \"${SITE_HOST}\",
+              \"key\": \"4f9b7e2c1a8d6035e2f4a9b1c8d70234\",
+              \"keyLocation\": \"${SITE_BASE}/4f9b7e2c1a8d6035e2f4a9b1c8d70234.txt\",
+              \"urlList\": [${urls}]
+            }" || true

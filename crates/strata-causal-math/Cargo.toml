@@ -1,0 +1,18 @@
+[package]
+name = "strata-causal-math"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Deterministic causal graph math, abstention proofs, submodular routing, and algebraic verification primitives"
+publish = false
+
+[dependencies]
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+
+[lints]
+workspace = true

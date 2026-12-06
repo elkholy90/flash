@@ -135,12 +135,19 @@ fn link(storage: &flash_core::Storage, source: &str, target: &str, link_type: &s
         .unwrap();
 }
 
-/// strata-verify is a workspace-excluded crate, so no `CARGO_BIN_EXE_` exists
-/// for it here. Build it into its own crate-local target dir (the one the
-/// later CI step reuses) instead of assuming an earlier step already did. A
-/// separate target dir also keeps this nested cargo off the lock the outer
-/// `cargo test` holds.
+/// Locate or build the `strata-verify` binary.
+///
+/// When `STRATA_VERIFY_BIN` is provided (e.g., prebuilt in CI using the shared
+/// workspace target directory), reuse it directly instead of triggering a
+/// nested uncached `cargo build` into `crates/strata-verify/target`. Otherwise
+/// build into the crate-local target dir so standalone `cargo test` invocations
+/// stay off the outer cargo lock.
 fn verify_bin() -> PathBuf {
+    if let Some(prebuilt) = std::env::var_os("STRATA_VERIFY_BIN")
+        && !prebuilt.is_empty()
+    {
+        return PathBuf::from(prebuilt);
+    }
     let crate_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../strata-verify");
     let target_dir = crate_dir.join("target");
     let cargo = std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into());

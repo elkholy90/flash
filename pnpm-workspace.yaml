@@ -1,3 +1,8 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+# pnpm v10+ defaults linkWorkspacePackages to false; keep it enabled so
+# packages/flash-init's exact-pinned @flash/mcp-* optionalDependencies resolve
+# to the sibling workspace packages during lockfile updates (e.g. Dependabot).
+linkWorkspacePackages: true

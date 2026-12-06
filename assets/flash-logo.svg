@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Flash logo">
+  <defs>
+    <linearGradient id="flash-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071318"/>
+      <stop offset="100%" stop-color="#0B1C1A"/>
+    </linearGradient>
+    <linearGradient id="flash-bolt" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#7FF3E6"/>
+      <stop offset="45%" stop-color="#29F2A9"/>
+      <stop offset="100%" stop-color="#22C7DE"/>
+    </linearGradient>
+    <linearGradient id="flash-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22C7DE" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#29F2A9" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#flash-bg)" stroke="url(#flash-border)" stroke-width="1.5"/>
+  <!-- Append-only Strata ledger planes -->
+  <path d="M14 19 H29.5 L26.2 24 H14 Z" fill="#22C7DE" fill-opacity="0.42"/>
+  <path d="M14 29.5 H24.2 L21 34.5 H14 Z" fill="#22C7DE" fill-opacity="0.78"/>
+  <path d="M40 29.5 H50 V34.5 H36.8 Z" fill="#29F2A9" fill-opacity="0.78"/>
+  <path d="M35.2 40 H50 V45 H32 Z" fill="#29F2A9" fill-opacity="0.42"/>
+  <!-- Deterministic recall prism / bolt -->
+  <path d="M36 12.5 L20.5 33.5 H31.2 L28 51.5 L43.5 29.5 H32.8 Z" fill="url(#flash-bolt)"/>
+</svg>

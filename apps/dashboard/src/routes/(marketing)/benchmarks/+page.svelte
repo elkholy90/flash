@@ -37,6 +37,11 @@
 		}
 	];
 
+	function primaryPercent(score: string): number {
+		const m = score.match(/(\d+(?:\.\d+)?)%/);
+		return m ? Math.min(100, Math.max(0, Number(m[1]))) : 0;
+	}
+
 	const jsonLd = {
 		'@context': 'https://schema.org',
 		'@graph': [
@@ -94,7 +99,7 @@
 			<p class="text-sm leading-relaxed text-[#c6deda]">
 				All seven suites below run locally with deterministic Rust kernels and strict anti-leakage checks. You can download the structured dataset at <a href="{SITE_URL}/benchmarks/v0.1.0.json" class="text-[#22C7DE] underline">v0.1.0.json</a> or inspect the benchmark runner inside the repository.
 			</p>
-			<div class="overflow-x-auto rounded-lg border border-[#243836]">
+			<div class="flash-hub-panel overflow-x-auto">
 				<table class="w-full text-left text-xs">
 					<thead class="bg-[#0B171B] text-[#7ff3e6]">
 						<tr>
@@ -105,13 +110,19 @@
 							<th class="px-4 py-3">Comparison Note</th>
 						</tr>
 					</thead>
-					<tbody class="divide-y divide-[#243836]">
+					<tbody class="divide-y divide-[#1A2D2C]">
 						{#each FLASH_BENCHMARKS as row}
+							{@const pct = primaryPercent(row.score)}
 							<tr>
 								<td class="px-4 py-3 font-semibold text-white">{row.suite}</td>
-								<td class="px-4 py-3 text-[#8aa9a5]">{row.sampleSize}</td>
+								<td class="px-4 py-3 font-mono text-[#8aa9a5]">{row.sampleSize}</td>
 								<td class="px-4 py-3 text-[#c6deda]">{row.metric}</td>
-								<td class="px-4 py-3 font-semibold text-[#29F2A9]">{row.score}</td>
+								<td class="px-4 py-3">
+									<div class="font-mono font-semibold tabular-nums text-[#29F2A9]">{row.score}</div>
+									<div class="flash-hub-bar-track mt-1.5" aria-hidden="true">
+										<div class="flash-hub-bar-fill" style="width: {pct}%"></div>
+									</div>
+								</td>
 								<td class="px-4 py-3 text-[#8aa9a5]">{row.highlight}</td>
 							</tr>
 						{/each}

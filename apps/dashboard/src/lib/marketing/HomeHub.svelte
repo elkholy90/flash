@@ -1,13 +1,122 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import ArchitectureDiagram from './ArchitectureDiagram.svelte';
 	import HubShell from './HubShell.svelte';
+	import LiveSessionFlow from './LiveSessionFlow.svelte';
 	import {
 		ACTION_REPO_URL,
+		FLASH_BENCHMARKS,
 		REPO_URL,
 		SITE_URL,
-		FLASH_BENCHMARKS,
 		baseSoftwareSchema
 	} from './data';
+
+	const installTabs = [
+		{
+			id: 'npx',
+			label: 'npx @flash/init',
+			command: 'npx @flash/init',
+			note: 'Detects your installed editors, registers local stdio MCP, and wires native hooks.'
+		},
+		{
+			id: 'shell',
+			label: 'Shell Installer',
+			command: 'curl -fsSL https://raw.githubusercontent.com/elkholy90/flash/main/scripts/install.sh | sh',
+			note: 'Installs verified prebuilt Rust binaries (macOS & Linux) into ~/.local/bin.'
+		},
+		{
+			id: 'source',
+			label: 'Build from Source',
+			command: 'git clone https://github.com/elkholy90/flash.git && cd flash && cargo build --release -p flash-mcp -p flash-hook',
+			note: 'Requires Rust 1.100.1 (pinned in rust-toolchain.toml); compiles with zero cloud dependencies.'
+		}
+	] as const;
+
+	let selectedInstall = $state<(typeof installTabs)[number]['id']>('npx');
+	let copied = $state(false);
+	let switchingCopy = $state(false);
+
+	const activeInstall = $derived(
+		installTabs.find((t) => t.id === selectedInstall) ?? installTabs[0]
+	);
+
+	async function copyInstallCommand() {
+		try {
+			await navigator.clipboard.writeText(activeInstall.command);
+		} catch {
+			// Clipboard API may be unavailable in restricted contexts; visual state still confirms selection.
+		}
+		switchingCopy = true;
+		window.setTimeout(() => {
+			copied = true;
+			switchingCopy = false;
+		}, 90);
+		window.setTimeout(() => {
+			copied = false;
+		}, 1800);
+	}
+
+	const heroStats = [
+		{ value: '97.6%', label: 'InMind Implicit R@1', detail: 'Zero embeddings' },
+		{ value: '97.66%', label: 'LongMemEval-S Any@5', detail: '99.57% Any@10' },
+		{ value: '<10 ms', label: 'Native Rust Hook Gate', detail: '102 block rules' },
+		{ value: '$0.00', label: 'Runtime Cloud API Cost', detail: '100% local CPU' }
+	];
+
+	const editors = [
+		'Claude Code',
+		'Codex CLI',
+		'Cursor',
+		'Windsurf',
+		'Pi',
+		'OpenCode',
+		'VS Code',
+		'Antigravity'
+	];
+
+	const comparisons = [
+		{
+			href: '/vs/mem0/',
+			tag: 'Zero Vectors',
+			title: 'Flash vs Mem0',
+			copy: 'Compare Keep It InMind (97.6% vs 6.4%), LongMemEval-S, vector-database removal, and $0 CPU cost.'
+		},
+		{
+			href: '/vs/cognee/',
+			tag: 'Native Rust',
+			title: 'Flash vs Cognee MCP',
+			copy: 'Compare a single native Rust ledger and exact handles against Python cognify LLM graph ETL stacks.'
+		},
+		{
+			href: '/vs/claude-mem/',
+			tag: 'PreToolUse Gate',
+			title: 'Flash vs claude-mem',
+			copy: 'Preserve exact code handles and block 102 destructive shell commands without Chroma vectors.'
+		},
+		{
+			href: '/vs/zep/',
+			tag: 'Zero Infra',
+			title: 'Flash vs Zep and Graphiti',
+			copy: 'Replace Neo4j, FalkorDB, and cloud credit tiers with a single local Rust binary and BLAKE3 ledger.'
+		},
+		{
+			href: '/vs/supermemory/',
+			tag: 'Local First',
+			title: 'Flash vs Supermemory',
+			copy: 'Keep repository context uncapped on local disk at zero runtime API cost with zero external egress.'
+		},
+		{
+			href: '/vs/mcp-security/',
+			tag: 'DSSE Proofs',
+			title: 'Flash vs nono, Skylos & agent-scan',
+			copy: 'Combine sub-10ms PreToolUse command blocking, O(1) owner directives, and offline DSSE PR proofs.'
+		}
+	];
+
+	function primaryPercent(score: string): number {
+		const m = score.match(/(\d+(?:\.\d+)?)%/);
+		return m ? Math.min(100, Math.max(0, Number(m[1]))) : 0;
+	}
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
@@ -58,68 +167,167 @@
 	path="/"
 	{jsonLd}
 >
-	<section class="space-y-6 border-b border-[#243836] pb-10">
-		<p class="text-xs font-semibold uppercase tracking-widest text-[#29F2A9]">
-			Local Rust Safety Kernel and Deterministic Memory
-		</p>
-		<h1 class="text-3xl font-bold leading-tight text-white md:text-5xl">
-			Stop AI coding agents from breaking your repo or forgetting yesterday's fixes.
-		</h1>
-		<p class="max-w-3xl text-base leading-relaxed text-[#c6deda]">
-			Flash wires directly into Claude Code, Cursor, Windsurf, Codex CLI, and Antigravity to block destructive shell commands before they execute, save your standing rules and git commits into a signed BLAKE3 audit log automatically, and restore exact project context across sessions at zero API cost.
-		</p>
+	<!-- Hero -->
+	<section class="space-y-7 border-b border-[#1E3534] pb-12">
+		<div class="flash-hub-stagger-1">
+			<span class="flash-hub-pill">
+				<span class="flash-hub-live-dot" aria-hidden="true"></span>
+				<span>Local Rust Safety Kernel · Zero Vectors · $0 API</span>
+			</span>
+		</div>
 
-		<div class="rounded-lg border border-[#243836] bg-[#07100D] p-4">
-			<p class="mb-2 text-xs text-[#8aa9a5]">Install and wire hooks in one command:</p>
-			<pre class="overflow-x-auto text-sm text-[#29F2A9]"><code>npx @flash/init</code></pre>
-			<p class="mt-2 text-xs text-[#8aa9a5]">
-				Or install the prebuilt Rust binaries via Homebrew with <code class="text-white">brew install elkholy90/flash</code>.
+		<div class="flash-hub-stagger-2 space-y-4">
+			<h1 class="flash-hub-hero-title font-bold text-white">
+				Stop AI coding agents from breaking your repo or forgetting yesterday's fixes.
+			</h1>
+			<p class="max-w-3xl text-sm leading-relaxed text-[#c6deda] sm:text-base">
+				Flash wires directly into Claude Code, Codex CLI, Cursor, Windsurf, Pi, OpenCode, and
+				Antigravity to block destructive shell commands before execution, seal rules and commits
+				into an append-only BLAKE3 Strata log, and restore exact project context across sessions on
+				local CPU.
 			</p>
 		</div>
 
-		<div class="flex flex-wrap gap-3 text-xs">
-			<a href="{base}/benchmarks/" class="rounded-md bg-[#29F2A9] px-4 py-2 font-semibold text-[#020307]">
+		<!-- Interactive copyable install widget -->
+		<div class="flash-hub-stagger-3 flash-hub-panel p-4 sm:p-5">
+			<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#182C2B] pb-3">
+				<div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Install methods">
+					{#each installTabs as tab}
+						<button
+							type="button"
+							role="tab"
+							aria-selected={selectedInstall === tab.id}
+							onclick={() => {
+								selectedInstall = tab.id;
+								copied = false;
+							}}
+							class="rounded-md border px-2.5 py-1 font-mono text-xs transition-colors {selectedInstall ===
+							tab.id
+								? 'border-[#29F2A9]/60 bg-[#0E241E] text-[#29F2A9]'
+								: 'border-transparent text-[#8aa9a5] hover:text-white'}"
+						>
+							{tab.label}
+						</button>
+					{/each}
+				</div>
+
+				<button
+					type="button"
+					onclick={copyInstallCommand}
+					class="flash-hub-btn flash-hub-btn-ghost !py-1 !px-2.5 font-mono text-[11px]"
+					aria-label="Copy install command"
+				>
+					<span class="flash-hub-copy-label" data-switching={switchingCopy}>
+						{#if copied}
+							<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="#29F2A9" stroke-width="2" aria-hidden="true">
+								<path d="M3 8.5 L6.5 12 L13 4.5" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+							<span class="text-[#29F2A9]">Copied</span>
+						{:else}
+							<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+								<rect x="5" y="5" width="8.5" height="8.5" rx="1.5" />
+								<path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" />
+							</svg>
+							<span>Copy</span>
+						{/if}
+					</span>
+				</button>
+			</div>
+
+			<pre class="mt-3 overflow-x-auto font-mono text-xs text-[#29F2A9] sm:text-sm"><code>$ {activeInstall.command}</code></pre>
+			<p class="mt-2.5 text-xs text-[#8aa9a5]">{activeInstall.note}</p>
+		</div>
+
+		<!-- Primary CTAs -->
+		<div class="flash-hub-stagger-4 flex flex-wrap items-center gap-3 text-xs">
+			<a href="{base}/playground/" class="flash-hub-btn flash-hub-btn-primary">
+				<span>Try Interactive Playground</span>
+				<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
+			</a>
+			<a href="{base}/benchmarks/" class="flash-hub-btn flash-hub-btn-secondary">
 				View Benchmark Proofs
 			</a>
-			<a href="{base}/hooks/" class="rounded-md border border-[#243836] bg-[#162422] px-4 py-2 text-white hover:border-[#29F2A9]">
+			<a href="{base}/hooks/" class="flash-hub-btn flash-hub-btn-ghost">
 				See Live Hook Blocks
 			</a>
-			<a href="{base}/vs/mem0/" class="rounded-md border border-[#243836] px-4 py-2 text-[#c6deda] hover:border-[#22C7DE]">
-				Compare vs Mem0
+			<a href="{base}/audit-log/" class="flash-hub-btn flash-hub-btn-ghost">
+				Strata Audit Log
 			</a>
-			<a href="{base}/audit-log/" class="rounded-md border border-[#243836] px-4 py-2 text-[#c6deda] hover:border-[#22C7DE]">
-				Cursor SOC 2 Audit Log
-			</a>
+		</div>
+
+		<!-- Proof metrics strip -->
+		<div class="flash-hub-stagger-4 grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
+			{#each heroStats as stat}
+				<div class="flash-hub-panel p-4">
+					<p class="font-mono text-xl font-bold tabular-nums text-[#29F2A9] sm:text-2xl">
+						{stat.value}
+					</p>
+					<p class="mt-1 text-xs font-semibold text-white">{stat.label}</p>
+					<p class="mt-0.5 font-mono text-[11px] text-[#7c9f9a]">{stat.detail}</p>
+				</div>
+			{/each}
 		</div>
 	</section>
 
-	<section class="space-y-4 border-b border-[#243836] py-10">
-		<h2 class="text-2xl font-bold text-white">What happens during a live coding session</h2>
-		<p class="text-sm leading-relaxed text-[#c6deda]">
-			Most agent memory plugins wait for the language model to remember to call a tool, and most guardrails ask another cloud model to judge a command after the agent has already drifted. Flash enforces deterministic rules in native Rust across every editor lifecycle step.
-		</p>
-		<pre class="overflow-x-auto rounded-lg border border-[#243836] bg-[#07100D] p-4 text-xs leading-relaxed text-[#eafffb]"><code>1. You state a rule once:   "Never bypass pre-commit hooks or force push to main."
-   Flash PreInvocation:   Auto-saved to Strata as a pinned owner directive.
-
-2. Agent tries:             git reset --hard HEAD~1
-   Flash PreToolUse:      BLOCKED (OP-004): git reset --hard wipes uncommitted work.
-
-3. Agent edits guarded code without checking prior bug-fix history:
-   Flash PreToolUse:      BLOCKED (Chesterton Fence): run causal_walk before modifying guarded lines.
-
-4. You make a git commit:
-   Flash post-commit:     Appends a commit receipt to Strata anchored to the SHA and changed files.</code></pre>
-	</section>
-
-	<section class="space-y-4 border-b border-[#243836] py-10">
+	<!-- Animated Architecture Diagram -->
+	<section class="space-y-4 border-b border-[#1E3534] py-12">
 		<div class="flex flex-wrap items-baseline justify-between gap-2">
-			<h2 class="text-2xl font-bold text-white">Verified v0.1.0 benchmark results on local CPU</h2>
-			<a href="{base}/benchmarks/" class="text-xs text-[#22C7DE] hover:underline">Full tables and methodology</a>
+			<h2 class="flash-hub-h2 font-bold text-white">Local-first architecture on your CPU</h2>
+			<span class="font-mono text-xs text-[#7c9f9a]">20 Rust crates · 0 cloud calls</span>
 		</div>
-		<p class="text-sm leading-relaxed text-[#c6deda]">
-			Every score below was measured locally on CPU using deterministic exact-handle lookup, exact-token BM25, and structured causal traversal with zero vector databases or paid embedding APIs.
+		<p class="max-w-3xl text-sm leading-relaxed text-[#c6deda]">
+			Every editor event flows locally through <code class="text-[#7ff3e6]">flash-hook</code> and
+			<code class="text-[#7ff3e6]">flash-mcp</code> into Strata — an append-only BLAKE3 ledger where
+			rules, safety stops, and git receipts stay verifiable offline.
 		</p>
-		<div class="overflow-x-auto rounded-lg border border-[#243836]">
+		<ArchitectureDiagram />
+
+		<!-- Supported Editors strip -->
+		<div class="flex flex-wrap items-center gap-2 pt-2">
+			<span class="font-mono text-[11px] uppercase tracking-wider text-[#6a8a86]">
+				Works with:
+			</span>
+			{#each editors as editor}
+				<span
+					class="rounded-md border border-[#1E3534] bg-[#071113] px-2.5 py-1 font-mono text-[11px] text-[#c6deda]"
+				>
+					{editor}
+				</span>
+			{/each}
+		</div>
+	</section>
+
+	<!-- Interactive Live Coding Session Trace -->
+	<section class="space-y-4 border-b border-[#1E3534] py-12">
+		<div class="flex flex-wrap items-baseline justify-between gap-2">
+			<h2 class="flash-hub-h2 font-bold text-white">What happens during a live coding session</h2>
+			<a href="{base}/hooks/" class="text-xs text-[#22C7DE] hover:underline">
+				Explore all 102 hook rules
+			</a>
+		</div>
+		<p class="max-w-3xl text-sm leading-relaxed text-[#c6deda]">
+			Instead of relying on an LLM to remember rules or calling a remote judge after damage is done,
+			Flash intercepts every lifecycle hook deterministically in native Rust. Click any step below
+			to inspect its receipt.
+		</p>
+		<LiveSessionFlow />
+	</section>
+
+	<!-- Verified Benchmarks -->
+	<section class="space-y-4 border-b border-[#1E3534] py-12">
+		<div class="flex flex-wrap items-baseline justify-between gap-2">
+			<h2 class="flash-hub-h2 font-bold text-white">Verified v0.1.0 benchmark results on local CPU</h2>
+			<a href="{base}/benchmarks/" class="text-xs text-[#22C7DE] hover:underline">
+				Full tables &amp; methodology
+			</a>
+		</div>
+		<p class="max-w-3xl text-sm leading-relaxed text-[#c6deda]">
+			Measured locally on CPU using deterministic exact-handle lookup, exact-token BM25, and
+			structured causal traversal with zero vector databases or paid embedding APIs.
+		</p>
+		<div class="flash-hub-panel overflow-x-auto">
 			<table class="w-full text-left text-xs">
 				<thead class="bg-[#0B171B] text-[#7ff3e6]">
 					<tr>
@@ -127,15 +335,24 @@
 						<th class="px-4 py-3">Scope</th>
 						<th class="px-4 py-3">Metric</th>
 						<th class="px-4 py-3">Flash v0.1.0</th>
+						<th class="hidden px-4 py-3 sm:table-cell">Recall Bar</th>
 					</tr>
 				</thead>
-				<tbody class="divide-y divide-[#243836] bg-[#020307]">
+				<tbody class="divide-y divide-[#1A2D2C]">
 					{#each FLASH_BENCHMARKS as row}
+						{@const pct = primaryPercent(row.score)}
 						<tr>
 							<td class="px-4 py-3 font-semibold text-white">{row.suite}</td>
-							<td class="px-4 py-3 text-[#8aa9a5]">{row.sampleSize}</td>
+							<td class="px-4 py-3 font-mono text-[#8aa9a5]">{row.sampleSize}</td>
 							<td class="px-4 py-3 text-[#c6deda]">{row.metric}</td>
-							<td class="px-4 py-3 font-semibold text-[#29F2A9]">{row.score}</td>
+							<td class="px-4 py-3 font-mono font-semibold tabular-nums text-[#29F2A9]">
+								{row.score}
+							</td>
+							<td class="hidden w-40 px-4 py-3 sm:table-cell">
+								<div class="flash-hub-bar-track" aria-hidden="true">
+									<div class="flash-hub-bar-fill" style="width: {pct}%"></div>
+								</div>
+							</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -143,48 +360,45 @@
 		</div>
 	</section>
 
-	<section class="space-y-4 pt-10">
+	<!-- Comparisons Grid -->
+	<section class="space-y-5 pt-12">
 		<div class="flex flex-wrap items-baseline justify-between gap-2">
-			<h2 class="text-2xl font-bold text-white">Compare Flash across the AI memory and MCP safety stack</h2>
-			<a href="{base}/vs/" class="text-xs text-[#22C7DE] hover:underline">View full 7-tool comparison matrix</a>
+			<h2 class="flash-hub-h2 font-bold text-white">
+				Compare Flash across the AI memory and MCP safety stack
+			</h2>
+			<a href="{base}/vs/" class="text-xs text-[#22C7DE] hover:underline">
+				View full 7-tool comparison matrix
+			</a>
 		</div>
 		<div class="grid gap-4 md:grid-cols-3">
-			<a href="{base}/vs/mem0/" class="rounded-lg border border-[#243836] bg-[#07100D] p-5 hover:border-[#29F2A9]">
-				<h3 class="mb-2 text-base font-semibold text-white">Flash vs Mem0</h3>
-				<p class="text-xs leading-relaxed text-[#8aa9a5]">
-					Compare Keep It InMind, LongMemEval-S, LoCoMo-10, vector-database removal, and local CPU cost.
-				</p>
-			</a>
-			<a href="{base}/vs/cognee/" class="rounded-lg border border-[#243836] bg-[#07100D] p-5 hover:border-[#29F2A9]">
-				<h3 class="mb-2 text-base font-semibold text-white">Flash vs Cognee MCP</h3>
-				<p class="text-xs leading-relaxed text-[#8aa9a5]">
-					Compare a single native Rust ledger and exact handles against Python cognify LLM graph ETL stacks.
-				</p>
-			</a>
-			<a href="{base}/vs/claude-mem/" class="rounded-lg border border-[#243836] bg-[#07100D] p-5 hover:border-[#29F2A9]">
-				<h3 class="mb-2 text-base font-semibold text-white">Flash vs claude-mem</h3>
-				<p class="text-xs leading-relaxed text-[#8aa9a5]">
-					Preserve exact code handles and block 102 destructive shell commands without Chroma vectors.
-				</p>
-			</a>
-			<a href="{base}/vs/zep/" class="rounded-lg border border-[#243836] bg-[#07100D] p-5 hover:border-[#29F2A9]">
-				<h3 class="mb-2 text-base font-semibold text-white">Flash vs Zep and Graphiti</h3>
-				<p class="text-xs leading-relaxed text-[#8aa9a5]">
-					Replace Neo4j, FalkorDB, and cloud credit tiers with a single local Rust binary and BLAKE3 ledger.
-				</p>
-			</a>
-			<a href="{base}/vs/supermemory/" class="rounded-lg border border-[#243836] bg-[#07100D] p-5 hover:border-[#29F2A9]">
-				<h3 class="mb-2 text-base font-semibold text-white">Flash vs Supermemory</h3>
-				<p class="text-xs leading-relaxed text-[#8aa9a5]">
-					Keep repository context uncapped on local disk at zero runtime API cost with zero external egress.
-				</p>
-			</a>
-			<a href="{base}/vs/mcp-security/" class="rounded-lg border border-[#243836] bg-[#07100D] p-5 hover:border-[#29F2A9]">
-				<h3 class="mb-2 text-base font-semibold text-white">Flash vs nono, Skylos, and agent-scan</h3>
-				<p class="text-xs leading-relaxed text-[#8aa9a5]">
-					Combine sub-10ms PreToolUse command blocking, O(1) owner directives, and offline DSSE PR proofs.
-				</p>
-			</a>
+			{#each comparisons as item}
+				<a href="{base}{item.href}" class="flash-hub-card flex flex-col justify-between p-5">
+					<div>
+						<span
+							class="inline-block rounded-full border border-[#243836] bg-[#0B171B] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#7ff3e6]"
+						>
+							{item.tag}
+						</span>
+						<h3 class="mt-3 text-base font-semibold text-white">{item.title}</h3>
+						<p class="mt-2 text-xs leading-relaxed text-[#8aa9a5]">{item.copy}</p>
+					</div>
+					<span class="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#22C7DE]">
+						<span>Read breakdown</span>
+						<svg
+							class="flash-hub-arrow"
+							viewBox="0 0 16 16"
+							width="12"
+							height="12"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							aria-hidden="true"
+						>
+							<path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</span>
+				</a>
+			{/each}
 		</div>
 	</section>
 </HubShell>

@@ -51,22 +51,35 @@
 		</header>
 
 		<section class="space-y-4">
-			<h2 class="text-2xl font-bold text-white">What does a blocked command look like in practice?</h2>
-			<pre class="overflow-x-auto rounded-lg border border-[#243836] bg-[#07100D] p-4 text-xs leading-relaxed text-[#eafffb]"><code>Agent attempts: git reset --hard HEAD~1
-Flash hook:   BLOCKED (OP-004): git reset --hard wipes uncommitted work.
-
-Agent attempts: npm install untrusted-pkg
-Flash hook:   BLOCKED (OP-SUPPLY-CHAIN): installing packages without --ignore-scripts
-                executes untrusted lifecycle scripts.
-
-Agent attempts: cargo test || true
-Flash hook:   BLOCKED (OP-TEST-INTEGRITY): || true hides real test failures.
-                Run the check directly and inspect its real exit code.</code></pre>
+			<h2 class="flash-hub-h2 font-bold text-white">What does a blocked command look like in practice?</h2>
+			<div class="flash-hub-panel divide-y divide-[#182C2B] text-xs">
+				<div class="space-y-1.5 p-4">
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="rounded-full bg-[#3A161C] px-2 py-0.5 font-mono text-[10px] font-bold text-[#FB7185]">BLOCKED · OP-004</span>
+						<code class="font-mono text-white">git reset --hard HEAD~1</code>
+					</div>
+					<p class="text-[#c6deda]">git reset --hard wipes uncommitted work. Signed stop receipt appended to Strata.</p>
+				</div>
+				<div class="space-y-1.5 p-4">
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="rounded-full bg-[#3A161C] px-2 py-0.5 font-mono text-[10px] font-bold text-[#FB7185]">BLOCKED · OP-SUPPLY-CHAIN</span>
+						<code class="font-mono text-white">npm install untrusted-pkg</code>
+					</div>
+					<p class="text-[#c6deda]">Installing packages without <code class="text-[#7ff3e6]">--ignore-scripts</code> executes untrusted lifecycle scripts.</p>
+				</div>
+				<div class="space-y-1.5 p-4">
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="rounded-full bg-[#3A161C] px-2 py-0.5 font-mono text-[10px] font-bold text-[#FB7185]">BLOCKED · OP-TEST-INTEGRITY</span>
+						<code class="font-mono text-white">cargo test || true</code>
+					</div>
+					<p class="text-[#c6deda]"><code class="text-[#7ff3e6]">|| true</code> hides real test failures. Run the check directly and inspect its real exit code.</p>
+				</div>
+			</div>
 		</section>
 
 		<section class="space-y-4">
-			<h2 class="text-2xl font-bold text-white">Core rule families enforced by flash-hook</h2>
-			<div class="overflow-x-auto rounded-lg border border-[#243836]">
+			<h2 class="flash-hub-h2 font-bold text-white">Core rule families enforced by flash-hook</h2>
+			<div class="flash-hub-panel overflow-x-auto">
 				<table class="w-full text-left text-xs">
 					<thead class="bg-[#0B171B] text-[#7ff3e6]">
 						<tr>

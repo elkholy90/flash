@@ -1,0 +1,367 @@
+/* Flash public site design tokens & purposeful motion system.
+   Follows good-css + emil-design-eng: logical properties, oklch(), clamp(),
+   fine-pointer hover gates, :focus-visible outlines, :active press scale,
+   and GPU-composited motion strictly inside prefers-reduced-motion: no-preference. */
+
+@view-transition {
+	navigation: auto;
+}
+
+.flash-hub {
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+	--hub-void: oklch(0.11 0.012 225);
+	--hub-surface: oklch(0.16 0.016 190);
+	--hub-surface-raised: oklch(0.2 0.02 185);
+	--hub-border: oklch(0.32 0.028 185 / 0.72);
+	--hub-border-strong: oklch(0.45 0.05 180 / 0.8);
+	--hub-ink: oklch(0.96 0.015 180);
+	--hub-ink-soft: oklch(0.84 0.022 180);
+	--hub-ink-muted: oklch(0.68 0.024 185);
+	--hub-cyan: oklch(0.76 0.12 205);
+	--hub-jade: oklch(0.86 0.18 162);
+	--hub-danger: oklch(0.7 0.18 18);
+
+	--hub-hero-size: clamp(2rem, 4.4vw + 0.85rem, 3.35rem);
+	--hub-h2-size: clamp(1.35rem, 1.8vw + 0.85rem, 1.85rem);
+
+	background-color: var(--hub-void);
+	color: var(--hub-ink);
+	overflow-x: clip;
+	position: relative;
+	isolation: isolate;
+}
+
+.flash-hub::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(48% 36% at 86% 6%, color-mix(in oklch, var(--hub-jade) 13%, transparent), transparent 72%),
+		radial-gradient(40% 34% at 10% 14%, color-mix(in oklch, var(--hub-cyan) 11%, transparent), transparent 70%),
+		linear-gradient(180deg, color-mix(in oklch, var(--hub-surface) 38%, transparent) 0%, transparent 28rem);
+}
+
+.flash-hub :is(a, button):focus-visible {
+	outline: 2px solid var(--hub-jade);
+	outline-offset: 2px;
+}
+
+.flash-hub-header {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 40;
+	border-block-end: 1px solid var(--hub-border);
+	background-color: color-mix(in oklch, var(--hub-void) 86%, transparent);
+	backdrop-filter: blur(16px) saturate(140%);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.flash-hub-header::after {
+	content: '';
+	position: absolute;
+	inset-block-end: -1px;
+	inset-inline: 12%;
+	block-size: 1px;
+	pointer-events: none;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		color-mix(in oklch, var(--hub-cyan) 45%, transparent) 30%,
+		color-mix(in oklch, var(--hub-jade) 50%, transparent) 70%,
+		transparent
+	);
+}
+
+.flash-hub-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	text-decoration: none;
+	border-radius: 0.5rem;
+}
+
+.flash-hub-nav-link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	border-radius: 0.5rem;
+	padding-block: 0.42rem;
+	padding-inline: 0.7rem;
+	border: 1px solid transparent;
+	color: var(--hub-ink-muted);
+	text-decoration: none;
+	transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.flash-hub-nav-link[aria-current='page'] {
+	color: var(--hub-jade);
+	background-color: color-mix(in oklch, var(--hub-jade) 10%, var(--hub-surface));
+	border-color: color-mix(in oklch, var(--hub-jade) 32%, var(--hub-border));
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.flash-hub-nav-link:hover {
+		color: oklch(0.99 none 0);
+		background-color: color-mix(in oklch, var(--hub-surface-raised) 70%, transparent);
+	}
+}
+
+.flash-hub-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	border-radius: 0.6rem;
+	padding-block: 0.62rem;
+	padding-inline: 1rem;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	border: 1px solid var(--hub-border);
+	transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.flash-hub-btn-primary {
+	background: linear-gradient(135deg, var(--hub-jade), var(--hub-cyan));
+	color: oklch(0.12 none 0);
+	border-color: transparent;
+}
+
+.flash-hub-btn-secondary {
+	background-color: color-mix(in oklch, var(--hub-surface-raised) 82%, transparent);
+	color: oklch(0.98 none 0);
+}
+
+.flash-hub-btn-ghost {
+	background-color: color-mix(in oklch, var(--hub-surface) 60%, transparent);
+	color: var(--hub-ink-soft);
+}
+
+.flash-hub-btn:active {
+	transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.flash-hub-btn-primary:hover {
+		filter: brightness(1.06);
+	}
+	.flash-hub-btn-secondary:hover,
+	.flash-hub-btn-ghost:hover {
+		border-color: color-mix(in oklch, var(--hub-jade) 55%, var(--hub-border));
+		color: oklch(0.99 none 0);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.flash-hub-btn {
+		transition:
+			transform 150ms var(--ease-out),
+			color 160ms var(--ease-out),
+			background-color 160ms var(--ease-out),
+			border-color 160ms var(--ease-out);
+	}
+}
+
+/* Interactive surface cards with GPU-composited border/glow elevation */
+.flash-hub-card {
+	position: relative;
+	isolation: isolate;
+	border-radius: 0.85rem;
+	border: 1px solid var(--hub-border);
+	background: linear-gradient(
+		160deg,
+		color-mix(in oklch, var(--hub-surface) 92%, transparent),
+		color-mix(in oklch, var(--hub-void) 92%, var(--hub-surface))
+	);
+	overflow: clip;
+	transition: border-color 180ms var(--ease-out);
+}
+
+.flash-hub-card::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	border-radius: inherit;
+	opacity: 0;
+	background: radial-gradient(
+		75% 65% at 85% 0%,
+		color-mix(in oklch, var(--hub-jade) 14%, transparent),
+		transparent 70%
+	);
+	transition: opacity 220ms var(--ease-out);
+}
+
+.flash-hub-card:active {
+	transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.flash-hub-card:hover {
+		border-color: color-mix(in oklch, var(--hub-jade) 58%, var(--hub-border));
+	}
+	.flash-hub-card:hover::after {
+		opacity: 1;
+	}
+	.flash-hub-card:hover .flash-hub-arrow {
+		transform: translateX(3px);
+		color: var(--hub-jade);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.flash-hub-card {
+		transition:
+			transform 180ms var(--ease-out),
+			border-color 180ms var(--ease-out);
+	}
+	.flash-hub-arrow {
+		transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
+	}
+}
+
+/* Hero display typography & staggered entrance */
+.flash-hub-hero-title {
+	font-size: var(--hub-hero-size);
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+
+.flash-hub-h2 {
+	font-size: var(--hub-h2-size);
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+.flash-hub-panel {
+	position: relative;
+	border-radius: 0.9rem;
+	border: 1px solid var(--hub-border);
+	background: linear-gradient(
+		165deg,
+		color-mix(in oklch, var(--hub-surface) 95%, transparent),
+		color-mix(in oklch, var(--hub-void) 90%, var(--hub-surface))
+	);
+	overflow: clip;
+}
+
+.flash-hub-panel::before {
+	content: '';
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline: 15%;
+	block-size: 1px;
+	pointer-events: none;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		color-mix(in oklch, var(--hub-cyan) 45%, transparent) 35%,
+		color-mix(in oklch, var(--hub-jade) 50%, transparent) 65%,
+		transparent
+	);
+}
+
+.flash-hub-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	border-radius: 999px;
+	padding-block: 0.3rem;
+	padding-inline: 0.75rem;
+	border: 1px solid color-mix(in oklch, var(--hub-jade) 32%, var(--hub-border));
+	background-color: color-mix(in oklch, var(--hub-jade) 9%, var(--hub-surface));
+	color: var(--hub-jade);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.flash-hub-live-dot {
+	inline-size: 0.48rem;
+	block-size: 0.48rem;
+	border-radius: 999px;
+	background-color: var(--hub-jade);
+	box-shadow: 0 0 10px color-mix(in oklch, var(--hub-jade) 70%, transparent);
+}
+
+.flash-hub-bar-track {
+	inline-size: 100%;
+	block-size: 0.38rem;
+	border-radius: 999px;
+	background-color: color-mix(in oklch, var(--hub-surface-raised) 80%, var(--hub-void));
+	overflow: clip;
+}
+
+.flash-hub-bar-fill {
+	block-size: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--hub-cyan), var(--hub-jade));
+	transform-origin: left center;
+}
+
+.flash-hub-copy-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	transition: opacity 160ms var(--ease-out), filter 160ms var(--ease-out);
+}
+
+.flash-hub-copy-label[data-switching='true'] {
+	opacity: 0.7;
+	filter: blur(1.5px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.flash-hub-stagger-1,
+	.flash-hub-stagger-2,
+	.flash-hub-stagger-3,
+	.flash-hub-stagger-4 {
+		opacity: 0;
+		transform: translateY(10px) scale(0.985);
+		animation: flash-hub-settle 380ms var(--ease-out) forwards;
+	}
+	.flash-hub-stagger-1 {
+		animation-delay: 0ms;
+	}
+	.flash-hub-stagger-2 {
+		animation-delay: 55ms;
+	}
+	.flash-hub-stagger-3 {
+		animation-delay: 105ms;
+	}
+	.flash-hub-stagger-4 {
+		animation-delay: 155ms;
+	}
+
+	.flash-hub-live-dot {
+		animation: flash-hub-dot-breathe 3.2s var(--ease-in-out) infinite;
+	}
+
+	@keyframes flash-hub-settle {
+		to {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+	}
+
+	@keyframes flash-hub-dot-breathe {
+		0%,
+		100% {
+			opacity: 0.65;
+			transform: scale(0.95);
+		}
+		50% {
+			opacity: 1;
+			transform: scale(1.1);
+		}
+	}
+}

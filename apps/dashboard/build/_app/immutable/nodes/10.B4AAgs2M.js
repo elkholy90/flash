@@ -1,0 +1,1 @@
+import{ht as e}from"../chunks/BNkd5XxT.js";import{t}from"../chunks/3z2vxQoe.js";var n=e({load:()=>r}),r=({url:e})=>t(`/dreams`,e);export{n as universal};

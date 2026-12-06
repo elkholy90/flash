@@ -4,9 +4,9 @@ Thank you for your interest in contributing to Flash. This guide covers what you
 
 ## Project Overview
 
-Flash is the Causal Proof Engine and the operating system for AI agents, written in Rust. Its kernel is Strata, an append-only, hash-chained, signed log. The engine (recall, ranking, pairing and explanation) uses zero vectors, zero string matching and zero RAG. A record is found by an exact handle and linked only by an edge the log recorded. Every output carries its proof: a memory id, an edge path or a receipt.
+Flash is a local-first Rust safety kernel, signed audit log, and deterministic zero-vector memory engine for AI coding agents. Its kernel is Strata, an append-only, BLAKE3 hash-chained, signed log. Lookup uses exact handles, recorded graph edges, and exact-token BM25 over stored text — with zero embeddings, zero vector databases, and zero fuzzy similarity search. Every output carries its proof: a memory id, an edge path, or a signed receipt.
 
-Do not add embeddings, similarity, fuzzy matching, BM25 or full-text search to the engine. A change that does will not be merged.
+Do not add embeddings, vector stores, or fuzzy similarity search to engine logic, and never describe `suppress` as erasure or deletion. A change that violates these invariants will not be merged.
 
 **Layout:**
 
@@ -35,7 +35,8 @@ git clone https://github.com/elkholy90/flash.git
 cd flash
 
 # Build the dashboard (the server embeds it with include_dir!)
-cd apps/dashboard && pnpm install && pnpm build && cd ../..
+pnpm install
+pnpm --filter @flash/dashboard build
 
 # Build the Rust workspace
 cargo build
@@ -58,12 +59,18 @@ CI runs these. Run the narrowest one that covers your change, then the full set 
 
 ```bash
 # Default workspace (all 20 crates)
+cargo fmt --all -- --check
 cargo check --workspace
 cargo clippy --workspace -- -D warnings
 cargo test --workspace
 
 # Dashboard
-cd apps/dashboard && pnpm check && pnpm test && pnpm build
+pnpm --filter @flash/dashboard check && pnpm --filter @flash/dashboard test
+pnpm --filter @flash/dashboard build
+
+# Repository hygiene & boundary guards
+./scripts/hardcode_scan.sh
+./scripts/check-no-private-cloud.sh
 ```
 
 The v3 SQLite engine is not linked into the shipped binaries. Its tests run behind feature flags, for example `cargo test -p flash-mcp --features v3-engine --lib --tests` and `cargo test -p flash-core --features bundled-sqlite,v3-engine,connectors,cloud-sync --lib`. CI lists the full set in `.github/workflows/ci.yml`.
@@ -160,20 +167,23 @@ SvelteKit 2 + Three.js + Tailwind CSS. Pages are under `apps/dashboard/src/route
 
 ## Pull Request Process
 
+`main` is protected by a GitHub repository ruleset: direct force-pushes and branch deletion are blocked, history stays linear (squash or rebase merge), review conversations must be resolved, and required CI checks (`Test (ubuntu-latest)`, `Test (macos-latest)`, `Retracted-claims tripwire`, `Dashboard Build`, `Hook Tests`, `hardcode-scan`, and `No private cloud service code`) must pass before merging.
+
 1. **Fork** the repository and create a feature branch from `main`
-2. **Write tests** for new functionality
-3. **Ensure all checks pass**: `cargo fmt`, `cargo clippy`, `cargo test`
-4. **Build the dashboard** if you modified `apps/dashboard/`
-5. **Keep commits focused**: one logical change per commit
-6. **Open a PR** with a clear description
+2. **Write tests** for new behavior or bug fixes (failing before the fix, passing after)
+3. **Ensure all checks pass**: `cargo fmt --all -- --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace`, and dashboard checks
+4. **Build the dashboard** if you modified `apps/dashboard/` (`pnpm --filter @flash/dashboard build`)
+5. **Keep commits focused**: one logical change per commit with an imperative subject (≤72 chars)
+6. **Open a PR** using the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and fill out the verification checklist
 
 ### PR Checklist
 
-- [ ] `cargo fmt --all` formats the code
+- [ ] `cargo fmt --all -- --check` passes cleanly
 - [ ] `cargo clippy --workspace -- -D warnings` reports zero warnings
-- [ ] `cargo test --workspace` passes, and so do the tests of any Strata crate you touched
-- [ ] Dashboard builds (if modified): `cd apps/dashboard && pnpm build`
-- [ ] No secrets, API keys or credentials in code
+- [ ] `cargo test --workspace` passes
+- [ ] Dashboard checks and build pass (if modified): `pnpm --filter @flash/dashboard check && pnpm --filter @flash/dashboard test && pnpm --filter @flash/dashboard build`
+- [ ] `./scripts/hardcode_scan.sh` and `./scripts/check-no-private-cloud.sh` pass
+- [ ] No secrets, API keys, credentials, or machine-specific local paths in code
 - [ ] A new claim in the docs is backed by a command you ran or code you read
 
 ### Good First Issues
@@ -192,7 +202,7 @@ Look for issues labeled `good first issue`. These are scoped, well-defined tasks
 4. If the action cannot work on a Strata log, add it to `STRATA_WITHHELD_ACTIONS` in `server.rs` with the reason. Do not return a zero result in its place. Reason codes are `unavailable_in_4_0`, `similarity_disabled` and `pending_strata`.
 5. Every write goes through the gate and must return its receipt.
 6. Add tests, including a stdio test under `crates/flash-mcp/tests/` when the behavior is visible on the wire.
-7. Update the tool count in the README and in `CLAUDE.md` and `AGENTS.md`.
+7. Update the tool count in `README.md` and `AGENTS.md` if the public tool surface changes.
 
 ## Issue Reporting
 
@@ -223,4 +233,4 @@ Before we merge your first pull request:
 
 ---
 
-Questions? Open a discussion or reach out to the maintainers.
+Questions? Start a thread in [GitHub Discussions](https://github.com/elkholy90/flash/discussions) or reach out to the maintainers.

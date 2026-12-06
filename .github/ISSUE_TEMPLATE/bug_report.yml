@@ -24,7 +24,7 @@ body:
       description: How can we reproduce this?
       placeholder: |
         1. Run `flash-mcp` with...
-        2. Call tool `search` with...
+        2. Call tool `recall` with...
         3. See error...
     validations:
       required: true
@@ -41,9 +41,11 @@ body:
     attributes:
       label: Installation method
       options:
+        - npm (`npx @flash/init` / `flash-mcp-server`)
+        - Shell installer (`scripts/install.sh`)
         - Pre-built binary (GitHub Releases)
-        - npm (flash-mcp)
-        - Built from source (cargo build)
+        - Nix (`nix run`)
+        - Built from source (`cargo build`)
     validations:
       required: true
 
@@ -52,14 +54,17 @@ body:
     attributes:
       label: IDE / Client
       options:
-        - Codex
         - Claude Code
-        - Claude Desktop
+        - Codex
         - Cursor
         - VS Code (Copilot)
+        - Pi
+        - OpenCode
+        - Windsurf
+        - Antigravity
+        - Claude Desktop
         - Xcode
         - JetBrains
-        - Windsurf
         - Other
     validations:
       required: true
@@ -76,6 +81,6 @@ body:
     id: version
     attributes:
       label: Flash version
-      placeholder: "e.g. 4.1.1 (run `flash --version`)"
+      placeholder: "e.g. 0.1.0 (run `flash --version`)"
     validations:
       required: true

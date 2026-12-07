@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 
@@ -87,17 +87,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 10
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -216,7 +216,7 @@ jobs:
           fi
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           # Keep every matrix upload private until all six targets are verified.
           draft: true
@@ -258,17 +258,17 @@ jobs:
           '
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 10
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -371,7 +371,7 @@ jobs:
         run: bash scripts/smoke-flash-mcp.sh target/x86_64-unknown-linux-gnu/release/flash-mcp
 
       - name: Upload linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: flash-mcp-x86_64-unknown-linux-gnu
           path: flash-mcp-x86_64-unknown-linux-gnu.tar.gz
@@ -383,12 +383,12 @@ jobs:
     needs: [classify, build-linux]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 
       - name: Download linux-gnu artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: flash-mcp-x86_64-unknown-linux-gnu
           path: dist
@@ -420,7 +420,7 @@ jobs:
         run: sha256sum flash-mcp-x86_64-unknown-linux-gnu.tar.gz > flash-mcp-x86_64-unknown-linux-gnu.tar.gz.sha256
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           # Keep every matrix upload private until all six targets are verified.
           draft: true
@@ -459,17 +459,17 @@ jobs:
           '
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 10
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -572,7 +572,7 @@ jobs:
         run: bash scripts/smoke-flash-mcp.sh target/aarch64-unknown-linux-gnu/release/flash-mcp
 
       - name: Upload linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: flash-mcp-aarch64-unknown-linux-gnu
           path: flash-mcp-aarch64-unknown-linux-gnu.tar.gz
@@ -584,12 +584,12 @@ jobs:
     needs: [classify, build-linux-arm64]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 
       - name: Download linux-gnu artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: flash-mcp-aarch64-unknown-linux-gnu
           path: dist
@@ -621,7 +621,7 @@ jobs:
         run: sha256sum flash-mcp-aarch64-unknown-linux-gnu.tar.gz > flash-mcp-aarch64-unknown-linux-gnu.tar.gz.sha256
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           # Keep every matrix upload private until all six targets are verified.
           draft: true
@@ -682,7 +682,7 @@ jobs:
             asset: flash-mcp-x86_64-pc-windows-msvc.zip
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 
@@ -705,7 +705,7 @@ jobs:
       # NODE_AUTH_TOKEN is read from the .npmrc that setup-node writes.
       # The runner's preinstalled npm does not consult that env var.
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
@@ -730,12 +730,12 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
@@ -765,7 +765,7 @@ jobs:
       ANDROID_API: "24"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 
@@ -779,7 +779,7 @@ jobs:
         run: rustup target add aarch64-linux-android
 
       - name: Cache cargo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
@@ -832,7 +832,7 @@ jobs:
         run: bash scripts/check-release-archive.sh flash-mcp-aarch64-linux-android.tar.gz
 
       - name: Upload android artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: flash-mcp-aarch64-linux-android
           path: flash-mcp-aarch64-linux-android.tar.gz
@@ -844,7 +844,7 @@ jobs:
     needs: [classify, build-android]
     steps:
       - name: Download android artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: flash-mcp-aarch64-linux-android
           path: dist
@@ -854,7 +854,7 @@ jobs:
         run: sha256sum flash-mcp-aarch64-linux-android.tar.gz > flash-mcp-aarch64-linux-android.tar.gz.sha256
 
       - name: Upload to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           # Keep every matrix upload private until all six targets are verified.
           draft: true
@@ -880,7 +880,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.sha || github.ref }}
 

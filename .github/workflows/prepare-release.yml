@@ -48,14 +48,14 @@ jobs:
         run: |
           [[ "$SOURCE_REF" =~ ^[0-9a-f]{40}$ ]]
           [[ "$PRODUCT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.SOURCE_REF }}
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 10
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - uses: dtolnay/rust-toolchain@master
@@ -80,7 +80,7 @@ jobs:
           cargo build --locked --release -p flash-upgrade --target '${{ matrix.target }}'
           cargo build --locked --release -p flash-hook --target '${{ matrix.target }}'
           python3 scripts/prepare-release.py archive --target '${{ matrix.target }}' --output dist/release
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: flash-${{ env.PRODUCT_VERSION }}-${{ matrix.target }}
           path: dist/release/*
@@ -114,14 +114,14 @@ jobs:
             rm -rf /var/lib/apt/lists/*
             sleep 5
           done
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.SOURCE_REF }}
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 10
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - uses: dtolnay/rust-toolchain@master
@@ -149,7 +149,7 @@ jobs:
           bash scripts/check-linux-glibc.sh 'target/${{ matrix.target }}/release/flash-mcp'
           bash scripts/smoke-flash-mcp.sh 'target/${{ matrix.target }}/release/flash-mcp'
           python3 scripts/prepare-release.py archive --target '${{ matrix.target }}' --output dist/release
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: flash-${{ env.PRODUCT_VERSION }}-${{ matrix.target }}
           path: dist/release/*
@@ -166,14 +166,14 @@ jobs:
         run: |
           [[ "$SOURCE_REF" =~ ^[0-9a-f]{40}$ ]]
           [[ "$PRODUCT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.SOURCE_REF }}
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 10
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - uses: dtolnay/rust-toolchain@master
@@ -213,7 +213,7 @@ jobs:
             exit 1
           fi
           python3 scripts/prepare-release.py archive --target aarch64-linux-android --output dist/release
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: flash-${{ env.PRODUCT_VERSION }}-aarch64-linux-android
           path: dist/release/*

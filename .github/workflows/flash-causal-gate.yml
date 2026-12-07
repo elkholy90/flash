@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout full git history for blame & revert patch-id verification
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -59,13 +59,13 @@ jobs:
 
       - name: Upload SARIF to GitHub Code Scanning (Inline PR Diff Annotations)
         if: always() && github.event.pull_request.head.repo.full_name == github.repository && hashFiles('flash-causal-gate.sarif') != ''
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: flash-causal-gate.sarif
           category: flash-causal-gate
 
       - name: Post or update Flash Causal Proof Card on PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');

@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Resolve PR head branch & SHA
         id: pr
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const { data: pr } = await github.rest.pulls.get({
@@ -37,7 +37,7 @@ jobs:
             core.setOutput('oracle_cmd', cmd);
 
       - name: Checkout PR HEAD with full history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.pr.outputs.head_sha }}
           fetch-depth: 0
@@ -74,7 +74,7 @@ jobs:
           exit 0
 
       - name: Post Halpern-Pearl Ablation Proof Card on PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           ORACLE_CMD: ${{ steps.pr.outputs.oracle_cmd }}
         with:

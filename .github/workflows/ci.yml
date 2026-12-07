@@ -16,7 +16,7 @@ jobs:
     name: Retracted-claims tripwire
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fail if the retracted CauseBench harness or its figures reappear
         run: |
           # CauseBench was withdrawn and its numbers retracted (CHANGELOG,
@@ -75,7 +75,7 @@ jobs:
         # load-bearing. macos-latest is fine again with a clean target dir.
         os: [macos-latest, ubuntu-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
@@ -84,7 +84,7 @@ jobs:
           components: rustfmt, clippy
 
       - name: Cache cargo (registry only)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           # Deliberately NOT caching `target/`: a `target/` built against a
           # different Xcode carries a stale clang compiler-rt search path that
@@ -124,7 +124,7 @@ jobs:
     name: No-embeddings build (Android / Termux profile)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
@@ -133,7 +133,7 @@ jobs:
           components: rustfmt, clippy
 
       - name: Cache cargo (registry only)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
@@ -176,7 +176,7 @@ jobs:
     env:
       ANDROID_API: "24"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
@@ -188,7 +188,7 @@ jobs:
         run: rustup target add aarch64-linux-android
 
       - name: Cache cargo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
@@ -237,7 +237,7 @@ jobs:
           tar czf ../../../flash-mcp-aarch64-linux-android.tar.gz flash-mcp
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: flash-mcp-aarch64-linux-android
           path: flash-mcp-aarch64-linux-android.tar.gz
@@ -267,7 +267,7 @@ jobs:
             target: x86_64-apple-darwin
             cargo_flags: ""
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
@@ -283,7 +283,7 @@ jobs:
         run: rustup target add ${{ matrix.target }}
 
       - name: Cache cargo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
@@ -304,7 +304,7 @@ jobs:
           tar czf ../../../flash-mcp-${{ matrix.target }}.tar.gz flash-mcp flash flash-restore flash-upgrade
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: flash-mcp-${{ matrix.target }}
           path: flash-mcp-${{ matrix.target }}.tar.gz
@@ -325,15 +325,15 @@ jobs:
       github.event_name == 'pull_request' ||
       github.event_name == 'merge_group'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 10
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
@@ -351,7 +351,7 @@ jobs:
           toolchain: 1.100.1
 
       - name: Cache cargo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry/index/
@@ -418,7 +418,7 @@ jobs:
             exit 1
           '
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
@@ -430,7 +430,7 @@ jobs:
         run: rustup target add x86_64-unknown-linux-gnu
 
       - name: Cache cargo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
@@ -457,7 +457,7 @@ jobs:
         run: ./scripts/smoke-flash-mcp.sh target/x86_64-unknown-linux-gnu/release/flash-mcp
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: flash-mcp-x86_64-unknown-linux-gnu
           path: flash-mcp-x86_64-unknown-linux-gnu.tar.gz
@@ -472,10 +472,10 @@ jobs:
       github.event_name == 'pull_request' ||
       github.event_name == 'merge_group'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download linux-gnu artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: flash-mcp-x86_64-unknown-linux-gnu
           path: dist
@@ -536,7 +536,7 @@ jobs:
             exit 1
           '
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@master
@@ -548,7 +548,7 @@ jobs:
         run: rustup target add aarch64-unknown-linux-gnu
 
       - name: Cache cargo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/bin/
@@ -575,7 +575,7 @@ jobs:
         run: ./scripts/smoke-flash-mcp.sh target/aarch64-unknown-linux-gnu/release/flash-mcp
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: flash-mcp-aarch64-unknown-linux-gnu
           path: flash-mcp-aarch64-unknown-linux-gnu.tar.gz
@@ -590,10 +590,10 @@ jobs:
       github.event_name == 'pull_request' ||
       github.event_name == 'merge_group'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download linux-gnu artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: flash-mcp-aarch64-unknown-linux-gnu
           path: dist
